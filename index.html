@@ -13,7 +13,8 @@ body{margin:0;background:#0b0806;color:#fff6ea;font:500 18px/1.45 Saira,"Helveti
 #ride{height:1290vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(7,5,4,.60),rgba(7,5,4,.54) 26%,rgba(7,5,4,0) var(--sh,44%))}
+#bits{z-index:1;pointer-events:none}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(7,5,4,.60),rgba(7,5,4,.54) 26%,rgba(7,5,4,0) var(--sh,44%));opacity:var(--so,1)}
 .say,#cue,#snd{z-index:2}
 .say{position:absolute;left:24px;right:24px;top:max(9svh,64px);opacity:0;will-change:opacity,transform;pointer-events:none;text-shadow:0 1px 18px rgba(8,5,3,.75)}
 .say h1,.say h2{font:800 clamp(46px,13.4vw,60px)/.94 "Saira Extra Condensed",Impact,sans-serif;margin:0;letter-spacing:-.005em;text-wrap:balance}
@@ -23,7 +24,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cr{display:block;font-size:13px;line-height:1.45;color:#fff6ea}.cr a{color:inherit;pointer-events:auto}
 #a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #a .cr{margin-top:14px;max-width:34ch}
-#ce{position:absolute;z-index:2;left:24px;right:150px;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}
+#ce,#cf{position:absolute;z-index:2;left:24px;right:150px;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}
 #cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
 #snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
 #snd:hover{background:#fff6ea;color:#0b0806}
@@ -37,18 +38,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  .say h1,.say h2{font-size:clamp(38px,min(7.4vw,13svh),112px)}
  .say p{font-size:clamp(16px,1.5vw,21px);margin-top:clamp(8px,2.4svh,22px)}
  #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
- #ce{left:max(6vw,calc(50vw - 640px));right:auto;max-width:46ch;bottom:30px}
+ #ce,#cf{left:max(6vw,calc(50vw - 640px));right:auto;max-width:46ch;bottom:30px}
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
 </style></head><body>
 <main id="ride"><div id="stage">
-<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass cracks."></canvas>
+<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you."></canvas>
+<canvas id="bits" aria-hidden="true"></canvas>
 <div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><small class="cr">St. John’s, January 2013. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_for_the_St._John%27s_Red_Storm.jpg">Marianne O’Leary</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small></div>
 <div class="say" id="a2"><h2>He didn’t play high school baseball.</h2><img src="camp.jpg" width="350" height="320" alt="Amir Garrett as a teenager in a gym, wearing an All-American Camp basketball jersey"></div>
 <div class="say" id="b"><h2>Then his dad talked him into a baseball workout.</h2></div>
 <div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him in June 2011.</p></div>
 <div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
 <small class="cr" id="ce">Pitching for the Reds, June 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_6.19.21.jpg">Ryan Casey Aguinaldo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and darkened</small>
+<small class="cr" id="cf">Cincinnati, 2018. Photos <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(30415071947).jpg">1</a>, <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(44631126214).jpg">2</a>: Hayden Schiff, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small>
 <div id="cue">Scroll slowly</div>
 <button id="snd" type="button" aria-pressed="false">Sound on</button>
 </div></main>
@@ -57,7 +60,7 @@ precision highp float;
 out vec4 o;
 uniform sampler2D PH;uniform vec4 PV,PU;uniform vec2 PM,IN;
 uniform vec2 R,OFF; uniform float T,LY,LINE,SKIN,SEW,NIGHT,DIST,FOC,PX,CAMY,BLUR;
-uniform vec4 CR;uniform vec3 CG,BL;uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
+uniform vec4 CR;uniform vec3 CG,BL,FC;uniform vec2 LT;uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
 const float E=.115,K=-.28;
 float h1(float n){return fract(sin(n)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -208,7 +211,7 @@ void main(){
  vec2 fc=gl_FragCoord.xy,of=vec2(0);float ln=0.,br=0.,fz=0.,sh=0.;
  if(CR.w>0.){glass(fc,of,ln,br,fz,sh);
   // the glass breaks, his face does not: pieces over it lie flat and their cracks stay thin
-  float face=smoothstep(2.4,5.2,length((fc-CR.xy)*4555.*PV.z/57.-vec2(-4.7,-2.5)));of*=face;br*=face;ln*=mix(.30,1.,face);sh*=mix(.25,1.,face);fc+=of;}
+  float face=smoothstep(1.15,2.3,length(fc-FC.xy)/FC.z);of*=face;br*=face;ln*=mix(.30,1.,face);sh*=mix(.25,1.,face);fc+=of;}
  vec2 uv=(fc*2.-R)/min(R.x,R.y);vec2 sv=uv;uv-=OFF;
  vec3 ro=vec3(0,CAMY,DIST),rd=normalize(vec3(uv,-FOC));
  vec3 col=vec3(0);
@@ -264,15 +267,19 @@ void main(){
  col=pow(clamp(col,0.,1.),vec3(1./2.2));
  // the real photograph, held so its ball sits exactly on ours
  if(PU.w>0.){vec2 fr=fc-PV.xy;vec2 tuv=PU.xy+vec2(fr.x,-fr.y)*PV.zw;
-  vec3 ph=texture(PH,tuv).rgb;float l=dot(ph,vec3(.3,.59,.11));
+  vec3 ph=texture(PH,tuv).rgb;
+  if(LT.y>0.){float jt=h2(gl_FragCoord.xy);for(int i=1;i<12;i++)ph+=textureLod(PH,mix(tuv,PU.xy,LT.y*(float(i)+jt)/12.),1.).rgb;ph/=12.;} // rush of speed toward the ball
+ float l=dot(ph,vec3(.3,.59,.11));
   vec2 s01=fc/R;float tall=step(R.x/R.y,1.2);
   ph=mix(vec3(l),ph,PM.x<.5?.86:.94);ph=ph*ph*(3.-2.*ph)*.55+ph*.45;
   float man=length((tuv-(PM.x<.5?vec2(.515,.36):vec2(.455,.37)))*(PM.x<.5?vec2(1.5,.9):vec2(1.35,.8)));
-  ph*=mix(1.,PM.x<.5?.30:.34,smoothstep(.13,.62,man));
+  if(PM.x<1.5)ph*=mix(1.,PM.x<.5?.30:.34,smoothstep(.13,.62,man));
+  else ph=mix(vec3(dot(ph,vec3(.3,.59,.11))),ph,mix(1.,.55,smoothstep(.10,.30,length((tuv-vec2(.604,.50))*vec2(1.7,.55)))))*mix(1.02,.13,smoothstep(.10,.46,length((tuv-vec2(.604,.44))*vec2(1.7,.80))));
   float d0=PM.x<.5?mix(1.-.95*smoothstep(.63,.44,s01.x),1.-.95*smoothstep(.47,.25,s01.y),tall)
                  :mix(1.-.78*smoothstep(.56,.08,s01.x),1.-.55*smoothstep(.66,.84,s01.y)-.30*smoothstep(.22,.0,s01.y),tall);
-  ph*=mix(1.,max(d0,.05),PM.y);
-  vec2 ed=smoothstep(vec2(0),vec2(.02),tuv)*smoothstep(vec2(0),vec2(.02),1.-tuv);
+  if(PM.x>1.5)d0=mix(1.-.88*smoothstep(.50,.10,s01.x),1.,tall)*(1.-.90*smoothstep(.27,.10,s01.y)*mix(smoothstep(.62,.40,s01.x),1.,tall));
+  ph*=mix(1.,max(d0,.05),PM.y)*LT.x;
+  vec2 ed=smoothstep(vec2(0),vec2(.02),tuv)*smoothstep(vec2(0),vec2(.02),1.-tuv);if(PM.x>1.5)ed=vec2(smoothstep(0.,.10,tuv.x),smoothstep(0.,.06,tuv.y)*smoothstep(0.,.05,1.-tuv.y));
   float a=smoothstep(PU.z*.985,PU.z*1.005+IN.y+1.5,length(fr))*PU.w;if(PU.z<.5)a=PU.w;a=max(a,IN.x);if(BL.z>0.)a*=smoothstep(BL.z*.985,BL.z*.99+1.5,length(fc-BL.xy));
   col=mix(col,ph*ed.x*ed.y,a);}
  if(CR.w>0.){col*=1.+br;col+=max(br,0.)*vec3(.10,.12,.14);col*=1.-.45*sh;
@@ -304,13 +311,18 @@ if(ok){
  const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(h));ok=false}return h};
  const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
  gl.attachShader(P,mk(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(P);gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());
- for(const n of['CR','CG','BL','IN','PH','PV','PU','PM','LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
+ for(const n of['LT','FC','CR','CG','BL','IN','PH','PV','PU','PM','LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
 }
-const TEX=[null,null];
+const TEX=[];
 if(ok)PHOTOS.forEach((src,i)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TEX[i]=t;if(still)draw()};im.src=src});
 // size of each photo, where the ball is in it (x, y, radius) and where he stands
-const PIC=[{w:4320,h:3240,b:[2401,980,160],man:2225},{w:4555,h:3712,b:[2503,808,57],man:2060}];
+const PIC=[{w:4320,h:3240,b:[2401,980,160],man:2225},{w:4555,h:3712,b:[2503,808,57],man:2060},
+ // coming in from the bullpen, two strides; b is his face
+ {w:3160,h:2250,b:[1908,533,75]},{w:3160,h:2250,b:[1903,533,75]}];
+// how much of the photo you see and how high his face sits: each time the lights hit he is closer
+const NEAR=[[2100,.19],[1660,.21],[1270,.24]],NEARW=[[1900,.18],[1400,.24],[980,.31]];
+const put=(i,n,vw,vh,wide,z)=>{const P=PIC[i],[h,fy]=(wide?NEARW:NEAR)[n],s=Math.max(vh/h,wide?0:vw/900)*z;return{s,x:vw*(wide?.70:.5),y:vh*fy,r:P.b[2]*s}};
 const frame=(i,vw,vh,wide)=>{const P=PIC[i],tx=wide?vw*(i?.70:.68):vw*.5,ty=vh*(wide?(i?.26:.27):(i?.49:.27));
  const s=wide?Math.max(vw/P.w,vh/P.h,tx/P.man,(vw-tx)/(P.w-P.man)):Math.max(vh/(i?2700:P.h),vw/(i?1500:1550));
  const x=cl(tx-P.man*s,vw-P.w*s,0),y=cl(ty-P.b[1]*s,vh-P.h*s,0);return{s,x:x+P.b[0]*s,y:y+P.b[1]*s,r:P.b[2]*s}};
@@ -332,11 +344,20 @@ $('snd').onclick=async()=>{try{if(!ac){ac=new AudioContext();const n=ac.sampleRa
 const smash=()=>{thud(1.1);if(!ac||ac.state!=='running')return;const t=ac.currentTime,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);out.connect(wet);
  for(const[at,g,l,hz]of[[0,1,.09,1800],[.012,.6,.34,3800],[.07,.22,.5,6000]]){const n=ac.createBufferSource(),a=ac.createGain(),f=ac.createBiquadFilter();n.buffer=noise;f.type='highpass';f.frequency.value=hz;a.gain.setValueAtTime(g,t+at);a.gain.exponentialRampToValueAtTime(.001,t+at+l);n.connect(f).connect(a).connect(out);n.start(t+at);n.stop(t+at+l)}
  for(let i=0;i<16;i++){const o=ac.createOscillator(),a=ac.createGain(),at=t+.01+Math.random()**2*.55,l=.05+Math.random()*.22;o.frequency.value=2300+Math.random()*5200;a.gain.setValueAtTime(.09*(1-(at-t)),at);a.gain.exponentialRampToValueAtTime(.0005,at+l);o.connect(a).connect(out);o.start(at);o.stop(at+l)}};
-const FL=.4; // seconds from his hand to the glass, about what 96 mph really takes
+const T2=.55,FL=T2+.42; // he holds it while the room goes dark, then about .4 s from hand to glass: what 96 mph really takes
+const ON=[.72,1.24,1.76]; // seconds after the smash when the lights hit
 let th=qs.has('h')?+qs.get('h'):-1;
 const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
 const target=()=>cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
 const show=(el,v,dy)=>{el.style.opacity=v;el.style.transform=`translateY(${dy}px)`;el.style.visibility=v<.01?'hidden':'visible'};
+// loose glass, thrown at you and falling
+const bc=$('bits'),bx=bc.getContext('2d'),BITS=[...Array(70)].map((_,i)=>{const f=k=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};return{a:f(1)*6.283,v:.25+1.5*f(2)**2,z:f(3)**3,s:.010+.030*f(4)**2,w:(f(5)-.5)*16,l:f(6),k:[f(7),f(8),f(9)],d:f(10)*.03}});let bitsOn=false;
+function bits(t,I,vw,vh,m){if(t<0||t>1.7){if(bitsOn){bx.clearRect(0,0,bc.width,bc.height);bitsOn=false}return}
+ bitsOn=true;const d=Math.min(devicePixelRatio||1,2);if(bc.width!==Math.round(vw*d)||bc.height!==Math.round(vh*d)){bc.width=Math.round(vw*d);bc.height=Math.round(vh*d)}
+ bx.setTransform(d,0,0,d,0,0);bx.clearRect(0,0,vw,vh);
+ for(const b of BITS){const h=t-b.d;if(h<0)continue;const g=1+h*(1+b.z*7),out=m*b.v*h*g*.9/(1+h*.8),x=I[0]+Math.cos(b.a)*out,y=I[1]+Math.sin(b.a)*out-m*.25*h+vh*1.35*h*h,s=m*b.s*g,r=b.a+b.w*h,tw=Math.cos(b.w*1.7*h+b.l*6);
+  if(y-s>vh||x<-s||x>vw+s)continue;bx.save();bx.translate(x,y);bx.rotate(r);bx.scale(1,.25+.75*Math.abs(tw));bx.beginPath();bx.moveTo(-s,-s*b.k[0]);bx.lineTo(s*(.3+b.k[1]*.7),-s*.8);bx.lineTo(s*.7,s*b.k[2]);bx.lineTo(-s*.35,s*.9);bx.closePath();
+  const sh=Math.max(0,tw)**6;bx.globalAlpha=1-ss(1.2,1.7,t);bx.fillStyle=`rgba(${190+60*sh|0},${212+43*sh|0},${228+27*sh|0},${.16+.74*sh})`;bx.fill();bx.lineWidth=Math.max(.7,s*.05);bx.strokeStyle='rgba(240,248,255,.85)';bx.stroke();bx.restore()}}
 function draw(){
  size();const g=cl(G/.8),p=cl((g-.17)/.56),ka=cl(g/.17),ko=cl((g-.75)/.21),hk=th-FL;const asp=W/H,wide=asp>=1.2,m=Math.min(stage.clientWidth,stage.clientHeight),dd=$('d');
  const lift=ss(.10,.30,p),line=ss(.33,.55,p),skin=ss(.42,.68,p),sew=cl((p-.60)/.17),night=ss(.46,.72,p);
@@ -345,21 +366,26 @@ function draw(){
  const y=mix(1+(calm?0:mix(1,arc,g0)*1.35),2.55+(calm?0:Math.sin(time*.9)*.05),lift);
  const idle=roll,home=Math.round(idle/6.28318)*6.28318;
  let ax=mix(idle,home,lift),ay=mix(.35,0,lift),az=mix(.25,.62,lift);
- ay+=ss(.36,.80,p)*(6.28318+.55);ax+=ss(.55,.80,p)*.42;az+=ss(.5,.8,p)*-.5;ax-=spin+(th>0?Math.min(th,2)*17:0);
+ ay+=ss(.36,.80,p)*(6.28318+.55);ax+=ss(.55,.80,p)*.42;az+=ss(.5,.8,p)*-.5;ax-=spin+(th>T2?Math.min(th-T2,2)*17:0);
  const M=mul(rx(ax),mul(ry(ay),rz(az)));
  let dist=mix(wide?9.6:9.2,wide?7.4:7.6,ss(.08,.42,p))*mix(1,.82,ss(.79,.93,p));
  const foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6)),camy=mix(1.85,2.55,lift);
  let off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
  // photo in, ball, photo out: one ball, always in the same place
- const vw=stage.clientWidth,vh=stage.clientHeight;let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0,ps,px,py,fly=0,cr=0,I=[0,0];
+ const vw=stage.clientWidth,vh=stage.clientHeight;let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0,ps,px,py,fly=0,cr=0,I=[0,0],fc=[0,0,1],lt=1,rush=0;
  if(ka<1||ko>0){pic=ka<1?0:1;const f=frame(pic,vw,vh,wide),k=ka<1?ss(.60,1,ka):1-ss(.02,.86,ko);
   const cx=off[0],cy=(y-camy)/dist*foc+off[1],r1=foc/Math.sqrt(dist*dist-1)*m/2,X1=vw/2+cx*m/2,Y1=vh/2-cy*m/2;
   S=Math.exp(mix(Math.log(f.r),Math.log(r1),k));const w=Math.abs(r1-f.r)<1?k:mix((S-f.r)/(r1-f.r),k,.35);X=mix(f.x,X1,w);Y=mix(f.y,Y1,w);if(ka<1){S=mix(f.r*(1+.22*ss(0,.6,ka)),r1,k);X=mix(f.x,X1,k);Y=mix(f.y,Y1,k)}
   ps=S;px=X;py=Y;
-  if(th>=0&&pic){I=[f.x,f.y];cr=Math.max(f.r*1.75,m*.085);const S1=m*.47,X1=mix(f.x,vw/2,.55),Y1=mix(f.y,vh/2,.35);
-   if(!calm){if(hk<0)S=f.r/(1-th/FL*(1-f.r/S1));else S=S1/(1+hk*1.3);const w=hk<0?(S-f.r)/(S1-f.r):1;X=mix(f.x,X1,w);Y=mix(f.y,Y1,w);
-    if(hk>0){X+=(vw/2-X1)*hk;Y+=vh*(2.7*hk*hk+.10*hk)}
-    fly=Y-S<vh+4?1:0;if(!fly){S=ps;X=px;Y=py}}}
+  if(th>=0&&pic){const f1=frame(1,vw,vh,wide),n=calm||hk>=ON[2]?2:hk>=ON[1]?1:0,now=calm||hk>=0?(n===1?3:2):1;
+   I=[vw*(wide?.58:.55),vh*(wide?.52:.46)];cr=m*.10;inner=1;pa=1;shade=1;
+   if(now===1){const e=ss(0,FL,th),z=1+.13*e,ax=f1.x-4.6*f1.r,ay=f1.y+2.4*f1.r;ps=f1.r*z;px=ax+(f1.x-ax)*z;py=ay+(f1.y-ay)*z;lt=mix(1,.42,ss(0,T2,th));rush=th<T2?0:.30*((th-T2)/(FL-T2))**2}
+   else if(TEX[now]){pic=now;const h=hk-ON[n],f=put(now,n,vw,vh,wide,calm?1:1+.05*(1-Math.exp(-Math.max(h,0)*(n<2?3:.9))));ps=f.r;px=f.x;py=f.y;fc=[f.x,f.y,f.r*1.15];
+    lt=calm?1:h<0?.05:n<2?mix(.05,1,ss(0,.05,h)*(1-ss(.20,.44,h))):ss(0,.05,h)*(1+.35*Math.exp(-h*5))}
+   if(!calm&&th>=T2){const S1=m*(wide?.62:.66),r0=f1.r*1.13;if(hk<0)S=r0/(1-(th-T2)/(FL-T2)*(1-r0/S1));else S=S1/(1+hk*1.5);const w=(S-r0)/(S1-r0);
+    if(hk<0){X=mix(px,I[0],w);Y=mix(py,I[1],w)}else{X=I[0]-vw*.10*hk;Y=I[1]+vh*(2.7*hk*hk+.10*hk)}
+    fly=Y-S<vh+4?1:0}
+   if(!fly){S=ps;X=px;Y=py}}
   dist=Math.sqrt((foc*m/2/S)**2+1);off=[(X-vw/2)*2/m,(vh/2-Y)*2/m-(y-camy)/dist*foc];
   const far=Math.hypot(Math.max(X,vw-X),Math.max(Y,vh-Y))*1.15;
   if(pic===0){hole=ka<.30?0:S*ss(.30,.44,ka);if(ka>.46)hole=mix(S,far,ss(.46,.84,ka)**1.6);pa=1;shade=1-ss(.30,.60,ka)}
@@ -367,19 +393,19 @@ function draw(){
  }
  if(ok){const g=gl,dp=W/vw,tx=pic>=0&&TEX[pic];
   if(tx){const P=PIC[pic],sc=ps/P.b[2]*dp;g.bindTexture(g.TEXTURE_2D,tx);g.uniform4f(U.PV,px*dp,H-py*dp,1/(P.w*sc),1/(P.h*sc));g.uniform4f(U.PU,P.b[0]/P.w,P.b[1]/P.h,hole*dp,pa);g.uniform2f(U.PM,pic,shade);g.uniform2f(U.IN,inner,Math.max(0,hole-S)*.30*dp)}
-  else g.uniform4f(U.PU,0,0,0,0);const br=th>=0&&(calm||hk>=0);g.uniform3f(U.BL,X*dp||0,H-Y*dp||0,fly?S*dp:0);g.uniform4f(U.CR,I[0]*dp,H-I[1]*dp,m*dp,!br?0:calm?9:.22+hk*13);g.uniform3f(U.CG,cr/m,br&&!calm?.30*Math.exp(-hk/.05):0,dp);
+  else g.uniform4f(U.PU,0,0,0,0);const br=th>=0&&(calm||hk>=0);g.uniform2f(U.LT,lt,rush);g.uniform3f(U.FC,fc[0]*dp,H-fc[1]*dp,fc[2]*dp);g.uniform3f(U.BL,X*dp||0,H-Y*dp||0,fly?S*dp:0);g.uniform4f(U.CR,I[0]*dp,H-I[1]*dp,m*dp,!br?0:calm?9:.22+hk*13);g.uniform3f(U.CG,cr/m,br&&!calm?.30*Math.exp(-hk/.05):0,dp);
   cv.style.transform=br&&!calm&&hk<.6?`translate(${Math.sin(hk*95)*m*.028*Math.exp(-hk*8)}px,${Math.cos(hk*83)*m*.034*Math.exp(-hk*8)}px) scale(${1+.09*Math.exp(-hk*7)})`:'';g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
   g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,0,y,0);
   g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
  show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
- const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.22,th));show($('e'),en,24*(1-en));const ec=ss(.72,.92,ko);$('ce').style.opacity=ec;$('ce').style.visibility=ec<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0),ec=hit?0:ss(.72,.92,ko),cf=$('cf');cf.style.opacity=+hit;cf.style.visibility=hit?'visible':'hidden';bits(hit&&!calm?hk:-1,I||[0,0],vw,vh,m);$('ce').style.opacity=ec;$('ce').style.visibility=ec<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
  $('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
  const dt=Math.min((now-last)/1000||0,.05);
  if(last){const ms=now-last;slow=slow*.92+(ms>24&&ms<200?1:0)*.08;if(slow>.6&&q>.5&&++seen>30){q=Math.max(.5,q-.15);slow=0;seen=0}}
- last=now;time+=dt;if(th<0){if(G>.89)th=0}else{const w=th;th+=dt;if(w<FL&&th>=FL)smash();if(G<.85)th=-1}
+ last=now;time+=dt;if(th<0){if(G>.89)th=0}else{const w=th;th+=dt;if(w<FL&&th>=FL)smash();if(!calm)ON.forEach((o,i)=>{if(w<FL+o&&th>=FL+o)thud(.75+i*.25)});if(G<.85)th=-1}
  const p=cl((G/.8-.17)/.56);if(p>0)bt+=dt;else bt=PER/2;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
  G+=(target()-G)*(1-Math.exp(-dt*9));
  const ph=draw();if(ph<bp&&a<.5&&p>.01&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
