@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>One ball</title>
+<meta name="claude:search" content="A scroll story on one dark screen. A basketball bounces in a gym, its lines open up and are sewn into the seam of a baseball under stadium lights, and a speed counter reaches 96. Private design preview, also called the ball change.">
+<meta name="theme-color" content="#0b0806">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Saira:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+html{background:#0b0806}
+body{margin:0;background:#0b0806;color:#fff6ea;font:500 18px/1.45 Saira,"Helvetica Neue",sans-serif;color-scheme:dark}
+#ride{height:620vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(7,5,4,.60),rgba(7,5,4,.56) 28%,rgba(7,5,4,0) 44%)}
+.say,#cue,#snd{z-index:2}
+.say{position:absolute;left:24px;right:24px;top:max(9svh,64px);opacity:0;will-change:opacity,transform;pointer-events:none;text-shadow:0 1px 18px rgba(8,5,3,.75)}
+.say h1,.say h2{font:800 clamp(46px,13.4vw,60px)/.94 "Saira Extra Condensed",Impact,sans-serif;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.say p{margin:14px 0 0;max-width:30ch;color:#fff6ea;text-wrap:balance}
+#num{font:800 clamp(150px,46vw,210px)/.78 "Saira Extra Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;gap:12px}
+#num small{font-size:38px;line-height:1}
+#cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
+#snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
+#snd:hover{background:#fff6ea;color:#0b0806}
+#snd:focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}
+@media(min-width:700px) and (max-aspect-ratio:6/5){.say h1,.say h2{font-size:84px;max-width:11em}.say p{font-size:23px}}
+@media(min-aspect-ratio:6/5){
+ #stage::before{background:linear-gradient(90deg,rgba(7,5,4,.42),rgba(7,5,4,0) 52%)}
+ .say{left:max(6vw,calc(50vw - 640px));right:auto;width:42vw;max-width:600px;top:50%;translate:0 -54%}
+ .say h1,.say h2{font-size:clamp(38px,min(7.4vw,13svh),112px)}
+ .say p{font-size:clamp(16px,1.5vw,21px);margin-top:clamp(8px,2.4svh,22px)}
+ #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
+ #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
+}
+</style></head><body>
+<main id="ride"><div id="stage">
+<canvas id="c" role="img" aria-label="A basketball bouncing in a dark gym turns into a baseball under stadium lights"></canvas>
+<div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><p>His high school didn’t even have a baseball team.</p></div>
+<div class="say" id="b"><h2>Then his dad talked him into a baseball workout.</h2></div>
+<div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>He hadn’t played in high school. The Reds drafted him that June.</p></div>
+<div id="cue">Scroll slowly</div>
+<button id="snd" type="button" aria-pressed="false">Sound on</button>
+</div></main>
+<script id="fs" type="x-shader">#version 300 es
+precision highp float;
+out vec4 o;
+uniform vec2 R,OFF; uniform float T,LY,LINE,SKIN,SEW,NIGHT,DIST,FOC,PX,CAMY,BLUR;
+uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
+const float E=.115,K=-.28;
+float h1(float n){return fract(sin(n)*43758.5453);}
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ #define H(a) h3(i+a).x
+ return mix(mix(mix(H(vec3(0)),H(vec3(1,0,0)),f.x),mix(H(vec3(0,1,0)),H(vec3(1,1,0)),f.x),f.y),mix(mix(H(vec3(0,0,1)),H(vec3(1,0,1)),f.x),mix(H(vec3(0,1,1)),H(vec3(1)),f.x),f.y),f.z);}
+// soft gym strips turning into stadium light banks: what the ball "sees"
+vec3 env(vec3 d){
+ vec3 g=mix(vec3(.030,.017,.010),vec3(.055,.036,.022),smoothstep(-.4,.8,d.y));
+ g+=vec3(.20,.10,.045)*smoothstep(.15,-.8,d.y);
+ if(d.y>.05){vec2 q=d.xz/d.y;float s=smoothstep(.34,.16,abs(q.x+.55))*smoothstep(1.5,1.,abs(q.y-.5));s+=.55*smoothstep(.3,.12,abs(q.x-1.3))*smoothstep(1.4,.9,abs(q.y-.2));g+=vec3(1.,.83,.62)*s*2.6;}
+ vec3 n=mix(vec3(.012,.020,.034),vec3(.035,.055,.09),smoothstep(-.5,.7,d.y));
+ n+=vec3(.05,.075,.04)*smoothstep(.0,-.8,d.y);
+ for(int i=0;i<2;i++){float s=i==0?-1.:1.;vec3 L=normalize(vec3(s*.95,.62,i==0?.45:-.35));float c=dot(d,L);n+=vec3(.92,.96,1.)*(smoothstep(.93,.985,c)*3.2+pow(max(c,0.),14.)*.35);}
+ return mix(g,n,NIGHT);}
+struct S{vec3 a,n;float r,ao;};
+S skin(vec3 p,bool fine){
+ S s;s.n=p;s.ao=1.;
+ float e=E*LINE;
+ float F=p.x*p.y-e*p.z*(1.+K*p.z*p.z);
+ vec3 g=vec3(p.y,p.x,-e*(1.+3.*K*p.z*p.z));g-=p*dot(g,p);
+ float gl=sqrt(dot(g,g)+2e-4);float d=F/gl;vec3 gd=g/gl;float ad=abs(d);
+ // the two side curves of a basketball slide off to the poles
+ float sh=LINE*.75;
+ float G=abs(p.x)-(.47+.30*p.y*p.y+sh);vec3 g2=vec3(sign(p.x),-.6*p.y,0.);g2-=p*dot(g2,p);float g2l=length(g2)+1e-3;float d2=G/g2l;
+ // pebble: every bump turns to leather on its own
+ vec3 q=p*41.;vec3 ip=floor(q-.5);float best=9.;vec3 bv=vec3(0),bid=vec3(0);
+ for(int k=0;k<8;k++){vec3 c=ip+vec3(k&1,(k>>1)&1,(k>>2)&1);vec3 v=c+.5+(h3(c)-.5)*.62-q;v-=p*dot(v,p);float l=dot(v,v);if(l<best){best=l;bv=v;bid=c;}}
+ float rnd=h3(bid+7.).y;
+ float front=SKIN*1.05-.16+pow(SKIN,5.)*6.;
+ float w=smoothstep(-.012,.02,front-min(ad,.95)-rnd*.13);
+ float edge=smoothstep(.10,.0,abs(front-min(ad,.95)-.06))*step(.001,SKIN)*step(SKIN,.999);
+ float bl=sqrt(best);
+ float vis=smoothstep(.030,.012,PX);
+ float dome=smoothstep(.62,.18,bl);
+ float gr=vn(p*5.)*.6+vn(p*13.)*.4;
+ vec3 org=mix(vec3(.44,.115,.024),vec3(.60,.175,.038),gr);
+ org*=mix(1.,mix(.52,1.12,dome),vis);
+ org*=1.-.28*smoothstep(.55,.8,vn(p*3.3+4.)); // hand wear
+ vec3 nb=p-bv*(.62*vis*smoothstep(.66,.3,bl));
+ // leather
+ float a1=vn(p*70.),a2=vn(p*70.+vec3(.45,0,0)),a3=vn(p*70.+vec3(0,.45,0)),a4=vn(p*70.+vec3(0,0,.45));
+ vec3 lg=vec3(a2-a1,a3-a1,a4-a1);lg-=p*dot(lg,p);
+ vec3 wht=mix(vec3(.80,.765,.695),vec3(.90,.875,.82),vn(p*4.+2.));
+ wht=mix(wht,vec3(.56,.40,.27),.30*smoothstep(.60,.86,vn(p*2.6+9.)*.75+vn(p*21.)*.3)); // infield dirt
+ vec3 nw=p-lg*.16*vis;
+ s.a=mix(org,wht,w);s.n=mix(nb,nw,w);s.r=mix(.44,.52,w);
+ s.a+=vec3(1.,.45,.12)*edge*.10;
+ // black channels
+ float bw=mix(.024,.0075,smoothstep(.25,.95,SKIN));
+ float ch=smoothstep(bw+PX,bw-PX*.6,ad);
+ float c2=smoothstep(.022+PX,.022-PX*.6,abs(d2))*(1.-smoothstep(.45,.9,LINE));
+ vec3 ink=mix(vec3(.012,.010,.009),vec3(.20,.11,.07),smoothstep(.4,1.,SKIN));
+ float dep=mix(1.,.8,w);
+ s.n+=gd*sign(d)*-.55*dep*smoothstep(bw*2.4,bw*.9,ad)*smoothstep(0.,bw*.7,ad);
+ s.n+=g2/g2l*sign(d2)*-.5*(1.-smoothstep(.45,.9,LINE))*smoothstep(.052,.02,abs(d2))*smoothstep(0.,.015,abs(d2));
+ float line=max(ch,c2);
+ s.a=mix(s.a,ink,line);s.r=mix(s.r,.62,line);
+ // leather swells beside the seam
+ float sw=w*smoothstep(.55,1.,SKIN);
+ s.n+=gd*sign(d)*.10*sw*smoothstep(.17,.13,ad)*smoothstep(.07,.13,ad);
+ // red thread, sewn in order
+ if(SEW>0.&&ad<.16){
+  float qa=atan(p.z/SC.x,p.x*p.x-p.y*p.y);
+  float u=(qa+SC.y*sin(2.*qa)+SC.z*sin(4.*qa)+SC.w*sin(6.*qa))/6.2831853*54.;
+  u+=ad*7.2;float id=floor(u),v=fract(u)-.5;
+  float ord=abs(mod(id+.5+27.,54.)-27.)/27.;
+  float on=smoothstep(0.,.05,SEW*1.06-ord);
+  float reach=mix(.012,.118,on);
+  float dist=abs(v)*.112*.80;
+  float tq=clamp((ad-.062)/.064,-1.,1.);float tw=.0225*sqrt(max(1.-tq*tq*tq*tq,.02));
+  float al=smoothstep(reach+.006+PX,reach-.004,ad)*smoothstep(.004,.012+PX*.5,ad);
+  float th=smoothstep(tw+PX*.7,tw-PX*.7,dist)*al*on;
+  float shd=smoothstep(tw*2.,tw*.7,dist)*smoothstep(.142,.108,ad)*on;
+  s.ao*=1.-.42*shd*(1.-th);
+  float hole=smoothstep(.017,.008,length(vec2(dist,ad-.122)))*on;
+  s.a=mix(s.a,vec3(.10,.03,.02),hole*.85);
+  vec3 tg=cross(p,gd);
+  float x=clamp(v*.112*.8/tw,-1.,1.);
+  float ply=.5+.5*sin((ad*2.+v*.05)*330.);
+  vec3 red=vec3(.60,.022,.030)*mix(.72,1.12,mix(.6,ply,vis));
+  s.a=mix(s.a,red,th);
+  vec3 tn=normalize(p+tg*x*.85-gd*sign(d)*(.35*smoothstep(.05,.0,ad)-.45*smoothstep(.085,.118,ad)));
+  s.n=mix(s.n,tn,th);s.r=mix(s.r,.40,th);
+ }
+ s.n=normalize(s.n);return s;}
+float ggx(float nh,float r){float a=r*r;a*=a;float k=nh*nh*(a-1.)+1.;return a/(3.14159*k*k);}
+vec3 lit(vec3 pos,vec3 N,vec3 G,vec3 V,S s){
+ vec3 c=vec3(0);float nv=max(dot(N,V),.001);
+ vec3 kd=mix(normalize(vec3(-.55,.95,.62)),normalize(vec3(-.80,.62,.62)),NIGHT);
+ vec3 kc=mix(vec3(1.,.80,.58)*3.7,vec3(.95,.98,1.)*3.3,NIGHT);
+ vec3 rd=normalize(vec3(.88,.42,-.62));vec3 rc=mix(vec3(1.,.55,.26)*1.7,vec3(.72,.86,1.)*3.4,NIGHT);
+ for(int i=0;i<2;i++){vec3 L=i==0?kd:rd,lc=i==0?kc:rc;float nl=max(dot(N,L),0.);float gg=smoothstep(-.12,.28,dot(G,L));vec3 h=normalize(L+V);
+  float f=.04+.96*pow(1.-max(dot(h,V),0.),5.);
+  float sp=ggx(max(dot(N,h),0.),s.r)*f*.25/max(mix(nv,1.,.35)*mix(nl,1.,.35),.08);
+  c+=(s.a/3.14159*1.25+sp)*nl*lc*gg;}
+ // light bounced off the floor, and the room
+ float up=.5+.5*N.y;
+ vec3 amb=mix(mix(vec3(.30,.15,.065)*exp(-max(C.y-1.,0.)*.55),vec3(.085,.06,.045),up),mix(vec3(.035,.05,.038),vec3(.075,.10,.15),up),NIGHT);
+ c+=s.a*amb*1.15*s.ao;
+ vec3 rf=reflect(-V,normalize(mix(G,N,.55)));float fr=.04+.55*pow(1.-nv,4.)*(1.-s.r*.6);
+ c+=env(rf)*fr*s.ao;
+ return c*mix(1.,s.ao,.6);}
+float hit(vec3 ro,vec3 rd,out float cov){vec3 oc=ro-C;float b=dot(oc,rd);float h=length(oc-rd*b);cov=smoothstep(1.+PX*.6,1.-PX*.9,h);float k=max(1.-h*h,0.);return -b-sqrt(k);}
+vec3 bank(vec2 uv){ // stadium light towers, out of focus; they smear sideways at speed
+ vec3 c=vec3(0);float asp=R.x/R.y;vec2 mx=vec2(max(asp,1.),max(1./asp,1.));
+ for(int s=0;s<3;s++){
+  vec2 o0=s==0?vec2(-mx.x*.80,mx.y*.86):s==1?vec2(mx.x*.86,mx.y*.80):vec2(mx.x*.16,mx.y*.93);
+  if(asp<.9)o0=s==0?vec2(-.76,LY):s==1?vec2(.80,LY-.07):vec2(9.);
+  float z=(s==0?.074:s==1?.062:.038)*mix(1.,1.15,step(1.,asp));float a=s==0?-.16:s==1?.20:.02;
+  vec2 d=uv-o0;vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*d/z;
+  float st=1.+BLUR*9.,w=0.;
+  vec2 id=vec2(clamp(floor(q.x+.5),-2.,2.),clamp(floor(q.y+.5),-1.,1.));
+  for(int k=-1;k<2;k++){vec2 i2=vec2(clamp(id.x+float(k),-2.,2.),id.y);if(k!=0&&i2.x==id.x)continue;
+   vec2 f=q-i2;f.x=sign(f.x)*max(abs(f.x)-(st-1.)*.5,0.);float l=length(f);
+   float b=mix(.6+.4*h2(i2+float(s)*9.+3.),.8,BLUR);
+   w=max(w,b*smoothstep(.56,.40,l)*(1.15+.55*smoothstep(.1,.45,l))/(1.+BLUR*.9));}
+  c+=vec3(1.,.98,.92)*w;
+  float e=dot(d*vec2(1./(1.+BLUR*1.5),1.),d);
+  c+=vec3(.50,.66,1.)*(.20*exp(-e*14.)+.075*exp(-e*2.2))*(s==2?.5:1.);}
+ return c;}
+void main(){
+ vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.x,R.y);vec2 sv=uv;uv-=OFF;
+ vec3 ro=vec3(0,CAMY,DIST),rd=normalize(vec3(uv,-FOC));
+ vec3 col=vec3(0);
+ // air
+ vec2 bg=sv*vec2(min(R.x,R.y)/R.x,min(R.x,R.y)/R.y);
+ vec3 gym=mix(vec3(.010,.007,.005),vec3(.060,.034,.018),exp(-dot(uv-vec2(0.,.35),uv-vec2(0.,.35))*.8));
+ float cone=smoothstep(.62+.32*(1.-uv.y*.3),.0,abs(uv.x+.25-.18*uv.y))*smoothstep(-1.4,1.8,uv.y);
+ gym+=vec3(.16,.092,.045)*cone*(.55+.45*vn(vec3(uv*1.6,T*.09)));
+ vec3 nite=mix(vec3(.004,.007,.012),vec3(.007,.014,.030),smoothstep(-1.,1.,bg.y))+bank(sv);
+ nite+=vec3(.010,.030,.009)*smoothstep(-.35,-1.1,bg.y)+vec3(.012,.020,.034)*exp(-pow((bg.y+.42)*5.,2.))*(.6+.4*vn(vec3(sv*vec2(9./(1.+BLUR*6.),14.),2.)));
+ col=mix(gym,nite,NIGHT);
+ // hardwood
+ if(rd.y<0.&&NIGHT<.99){
+  float t=-ro.y/rd.y;vec3 p=ro+rd*t;
+  float fw=t/(min(R.x,R.y)*.5*FOC)/max(-rd.y,.06);
+  float px=p.x/.30;float row=floor(px);float seg=floor(p.z/3.1+h1(row)*7.);
+  float tone=h2(vec2(row,seg));
+  float grain=vn(vec3(p.x*26.,p.z*1.7,row))*.6+vn(vec3(p.x*70.,p.z*3.,row))*.4;
+  vec3 wd=mix(vec3(.30,.135,.048),vec3(.46,.235,.095),tone*.65+grain*.35);
+  float gx=abs(fract(px)-.5);wd*=1.-.6*smoothstep(.5-.02-fw*2.,.5,gx)*smoothstep(.10,.01,fw);
+  float ln=abs(length(p.xz-vec2(0.,-4.6))-3.35)-.11;wd=mix(wd,vec3(.80,.76,.68),smoothstep(fw+.01,-fw,ln)*.86);
+  float pool=exp(-dot(p.xz-vec2(-.1,.2),p.xz-vec2(-.1,.2))*.055);
+  float hgt=max(C.y-1.,0.);vec2 so=p.xz-C.xz-vec2(.45,-.28)*(hgt*.7);
+  float sr=1.+hgt*.35;float sd=length(so);
+  float sh=1.-(.93/(1.+hgt*.55))*smoothstep(sr*1.12+hgt*.2,sr*(.22-.1*min(hgt,1.)),sd);
+  sh*=1.-.9*exp(-dot(p.xz-C.xz,p.xz-C.xz)*7.)*exp(-hgt*7.);
+  vec3 f=wd*(pool*1.55*sh+.035);
+  vec3 rr=reflect(rd,normalize(vec3((grain-.5)*.012,1.,0.)));float fr=.05+.75*pow(1.-max(-rd.y,0.),4.);
+  float cv;vec3 oc=p-C;float b=dot(oc,rr);float hh=length(oc-rr*b);
+  float soft=.02+.10*t/14.+hgt*.05;cv=smoothstep(1.+soft,1.-soft,hh)*step(b,0.);
+  vec3 rc=env(rr)*.55;
+  if(cv>0.){float hc=min(hh,.995);vec3 x=normalize(oc-rr*b)*hc;vec3 n=normalize(x-rr*sqrt(1.-hc*hc));S s=skin(transpose(Q)*n,false);
+   s.n=n;vec3 bc=lit(C+n,n,n,-rr,s);rc=mix(rc,bc,cv);}
+  f+=rc*fr*(.55+.5*pool);
+  f*=smoothstep(26.,7.,t);
+  col=mix(mix(col,f,smoothstep(26.,9.,t)),col,NIGHT*NIGHT*(3.-2.*NIGHT));
+ }
+ // dust hanging in the light
+ for(int i=0;i<3;i++){float z=3.+float(i)*2.3;vec2 q=uv*z+vec2(T*.03*(1.+float(i)*.4),-T*.05-C.y*.12);vec2 id=floor(q);vec2 f=fract(q)-.5;float r=h2(id+float(i)*17.);
+  if(r>.62){vec2 c=(vec2(h2(id+3.),h2(id+5.))-.5)*.7;float l=length(f-c);float rad=.018+.05*h2(id+8.)*(i==0?1.:.5);
+  col+=mix(vec3(1.,.72,.42),vec3(.6,.75,1.),NIGHT)*smoothstep(rad,rad*.3,l)*.10*(.5+.5*sin(T*.8+r*40.))*(.3+cone);}}
+ // the ball
+ float cov;float t=hit(ro,rd,cov);
+ if(cov>0.){vec3 pos=ro+rd*t;vec3 G=normalize(pos-C);
+  if(dot(G,-rd)<.02)G=normalize(G-rd*(.02-dot(G,rd)*-1.));
+  S s=skin(transpose(Q)*G,true);vec3 N=normalize(Q*s.n);
+  vec3 b=lit(pos,N,G,-rd,s);
+  float fl=clamp((pos.y)*.9,0.,1.);b*=mix(mix(.35,1.,smoothstep(0.,.75,fl)),1.,NIGHT);
+  col=mix(col,b,cov);}
+ // words stay readable: soft shade behind them
+ col*=1.-.34*smoothstep(.35,1.,length(bg*vec2(.8,.85)));
+ col*=1.18;col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+ col=pow(clamp(col,0.,1.),vec3(1./2.2));
+ col+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.022;
+ o=vec4(col,1.);}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),ride=$('ride'),stage=$('stage');
+const qs=new URLSearchParams(location.search),still=qs.has('p');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:still});
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+// even spacing for the 108 stitches: measure the seam once, keep three numbers
+const E=.115,K=-.28;
+const SC=(()=>{const f=z=>(1-z*z)/2-E*z*(1+K*z*z);let lo=.5,hi=1;for(let i=0;i<50;i++){const m=(lo+hi)/2;f(m)>0?lo=m:hi=m}
+ const zv=lo,N=6000,pt=[];
+ for(let i=0;i<=N;i++){const z=zv*Math.cos(Math.PI*i/N),r2=1-z*z,ph=.5*Math.asin(cl(2*E*z*(1+K*z*z)/r2,-1,1)),r=Math.sqrt(r2),x=r*Math.cos(ph),y=r*Math.sin(ph);pt.push([x,y,z,Math.atan2(z/zv,x*x-y*y)])}
+ let L=[0];for(let i=1;i<=N;i++)L[i]=L[i-1]+Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1],pt[i][2]-pt[i-1][2]);
+ const q0=pt[0][3],q1=pt[N][3],c=[0,0,0];let W=0;
+ for(let i=1;i<=N;i++){const q=(pt[i][3]+pt[i-1][3])/2,dq=Math.abs(pt[i][3]-pt[i-1][3]);const s=q0+(q1-q0)*(L[i]+L[i-1])/2/L[N];W+=dq;[2,4,6].forEach((k,j)=>c[j]+=(s-q)*Math.sin(k*q)*dq)}
+ return[zv,...c.map(v=>2*v/W)]})();
+let U={},ok=!!gl;
+if(ok){
+ const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(h));ok=false}return h};
+ const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+ gl.attachShader(P,mk(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(P);gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());
+ for(const n of['LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
+}
+let q=1,W=0,H=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2)*q,w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl&&gl.viewport(0,0,w,h)}};
+const mul=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return r};
+const rx=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]},ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]},rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
+// sound, made on the spot: a ball on wood in an empty gym
+let ac,wet,noise;
+const thud=v=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,out=ac.createGain();out.gain.value=v;out.connect(ac.destination);out.connect(wet);
+ for(const[f0,f1,g,l]of[[150,62,.9,.22],[410,300,.16,.09],[905,860,.05,.12]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+l*.6);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(a).connect(out);o.start(t);o.stop(t+l)}
+ const n=ac.createBufferSource(),a=ac.createGain(),f=ac.createBiquadFilter();n.buffer=noise;f.type='lowpass';f.frequency.value=1700;a.gain.setValueAtTime(.35,t);a.gain.exponentialRampToValueAtTime(.001,t+.035);n.connect(f).connect(a).connect(out);n.start(t);n.stop(t+.05)};
+$('snd').onclick=async()=>{try{if(!ac){ac=new AudioContext();const n=ac.sampleRate;noise=ac.createBuffer(1,n,n);noise.getChannelData(0).forEach((_,i,d)=>d[i]=Math.random()*2-1);
+  const ir=ac.createBuffer(2,n*1.5,n);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3.2)}
+  const cvl=ac.createConvolver();cvl.buffer=ir;wet=ac.createGain();wet.gain.value=.32;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;wet.connect(lp).connect(cvl).connect(ac.destination);await ac.resume()}
+  else await(ac.state==='running'?ac.suspend():ac.resume())}catch(e){}
+ const on=ac&&ac.state==='running';$('snd').textContent=on?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',!!on)};
+let p=still?+qs.get('p'):0,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
+const target=()=>cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
+const show=(el,v,dy)=>{el.style.opacity=v;el.style.transform=`translateY(${dy}px)`;el.style.visibility=v<.01?'hidden':'visible'};
+function draw(){
+ size();const asp=W/H,wide=asp>=1.2,m=Math.min(stage.clientWidth,stage.clientHeight),dd=$('d');
+ const lift=ss(.10,.30,p),line=ss(.33,.55,p),skin=ss(.42,.68,p),sew=cl((p-.60)/.17),night=ss(.46,.72,p);
+ // bounce: a real arc, not a wave
+ const per=1.02,ph=(time%per)/per,arc=4*ph*(1-ph);
+ const y=mix(1+(calm?0:arc*1.35),2.55+(calm?0:Math.sin(time*.9)*.05),lift);
+ const idle=roll,home=Math.round(idle/6.28318)*6.28318;
+ let ax=mix(idle,home,lift),ay=mix(.35,0,lift),az=mix(.25,.62,lift);
+ ay+=ss(.36,.80,p)*(6.28318+.55);ax+=ss(.55,.80,p)*.42;az+=ss(.5,.8,p)*-.5;ax-=spin;
+ const M=mul(rx(ax),mul(ry(ay),rz(az)));
+ const dist=mix(wide?9.6:9.2,wide?7.4:7.6,ss(.08,.42,p))*mix(1,.82,ss(.79,.93,p));
+ const foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6)),camy=mix(1.85,2.55,lift);
+ const off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
+ if(ok){const g=gl;g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
+  g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,0,y,0);
+  g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
+ show($('a'),1-ss(.12,.20,p),-26*ss(.12,.20,p));
+ const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
+ const d=ss(.80,.86,p);show($('d'),d,24*(1-d));$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ $('cue').style.opacity=p<.05?1:0;
+ return ph}
+function loop(now){
+ const dt=Math.min((now-last)/1000||0,.05);
+ if(last){const ms=now-last;slow=slow*.92+(ms>24&&ms<200?1:0)*.08;if(slow>.6&&q>.5&&++seen>30){q=Math.max(.5,q-.15);slow=0;seen=0}}
+ last=now;time+=dt;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
+ p+=(target()-p)*(1-Math.exp(-dt*9));
+ const ph=draw();if(ph<bp&&a<.5&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
+if(still){window.seek=(a,b,c,d)=>{p=a;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
+}
+</script></body></html>
