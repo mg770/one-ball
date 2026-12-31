@@ -21,11 +21,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .say p{margin:14px 0 0;max-width:30ch;color:#fff6ea;text-wrap:balance}
 #num{font:800 clamp(150px,46vw,210px)/.78 "Saira Extra Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;gap:12px}
 #num small{font-size:38px;line-height:1}
-.cr{display:block;font-size:13px;line-height:1.45;color:#fff6ea}.cr a{color:inherit;pointer-events:auto}
 #a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #f p{margin:0 0 12px}#f h2 span{opacity:0}
-#a .cr{margin-top:14px;max-width:34ch}
-#ce,#cf{position:absolute;z-index:2;left:24px;right:150px;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}
+#cr{position:absolute;z-index:2;left:24px;bottom:14px;min-height:44px;display:flex;align-items:center;font-size:14px;color:#fff6ea;visibility:hidden;text-shadow:0 0 6px #000,0 0 14px #000}
+#cr:focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}
 #cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
 #snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
 #snd:hover{background:#fff6ea;color:#0b0806}
@@ -39,21 +38,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  .say h1,.say h2{font-size:clamp(38px,min(7.4vw,13svh),112px)}
  .say p{font-size:clamp(16px,1.5vw,21px);margin-top:clamp(8px,2.4svh,22px)}
  #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
- #ce,#cf{left:max(6vw,calc(50vw - 640px));right:auto;max-width:46ch;bottom:30px}
+ #cr{left:max(6vw,calc(50vw - 640px));bottom:26px}
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
 </style></head><body>
 <main id="ride"><div id="stage">
 <canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you. Then it goes quiet, and the ball rolls to a stop on the dirt under one light."></canvas>
 <canvas id="bits" aria-hidden="true"></canvas>
-<div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><small class="cr">St. John’s, January 2013. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_for_the_St._John%27s_Red_Storm.jpg">Marianne O’Leary</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small></div>
+<div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1></div>
 <div class="say" id="a2"><h2>He didn’t play high school baseball.</h2><img src="camp.jpg" width="350" height="320" alt="Amir Garrett as a teenager in a gym, wearing an All-American Camp basketball jersey"></div>
 <div class="say" id="b"><h2>Then his dad talked him into a baseball workout.</h2></div>
 <div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him in June 2011.</p></div>
 <div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
 <div class="say" id="f"><p>His dad always told him:</p><h2>“Don’t let good talent go to waste.”</h2></div>
-<small class="cr" id="ce">Pitching for the Reds, June 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_6.19.21.jpg">Ryan Casey Aguinaldo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and darkened</small>
-<small class="cr" id="cf">Cincinnati, 2018. Photos <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(30415071947).jpg">1</a>, <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(44631126214).jpg">2</a>: Hayden Schiff, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small>
+<a id="cr" href="credits.html">Photo credits</a>
 <div id="cue">Scroll slowly</div>
 <button id="snd" type="button" aria-pressed="false">Sound on</button>
 </div></main>
@@ -417,8 +415,8 @@ function draw(){
   g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
  show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
- const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0),ec=hit?0:ss(.72,.92,ko),cf=$('cf');const co=hit?1-ss(.02,.16,dq):0;cf.style.opacity=co;cf.style.visibility=co>.01?'visible':'hidden';
- const fo=ss(.40,.48,dq);$('f').style.opacity=1;$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm?hk:-1,I||[0,0],vw,vh,m);$('ce').style.opacity=ec;$('ce').style.visibility=ec<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0),co=ss(.86,.96,dq);$('cr').style.opacity=co;$('cr').style.visibility=co>.01?'visible':'hidden';
+ const fo=ss(.40,.48,dq);$('f').style.opacity=1;$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm?hk:-1,I||[0,0],vw,vh,m);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
  $('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
