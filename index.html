@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html{background:#0b0806}
 body{margin:0;background:#0b0806;color:#fff6ea;font:500 18px/1.45 Saira,"Helvetica Neue",sans-serif;color-scheme:dark}
-#ride{height:2180vh;position:relative}
+#ride{height:2470vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #bits{z-index:1;pointer-events:none}
@@ -22,7 +22,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #num{font:800 clamp(150px,46vw,210px)/.78 "Saira Extra Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;gap:12px}
 #num small{font-size:38px;line-height:1}
 #a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
-#f p{margin:0 0 12px}#f h2 span{opacity:0}
+#f p,#l p{margin:0 0 12px}#f h2 span{opacity:0}#l h2 span{display:block}#l h2 span+span{margin-top:.28em}
 #cue{pointer-events:none;position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
 #snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
 #snd:hover{background:#fff6ea;color:#0b0806}
@@ -59,7 +59,7 @@ footer{padding:22px 24px}footer a{color:#fff6ea;font-size:15px;display:inline-fl
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
 @media(min-aspect-ratio:6/5){.st,#h .pick{max-width:480px}.pr b{font-size:64px}#bk{left:auto;right:176px;bottom:26px}#jump{right:34px;top:26px}footer{padding-inline:max(6vw,calc(50vw - 640px))}}
-@media(min-aspect-ratio:6/5) and (max-height:520px){#g,#h{width:48vw;font-size:16px}#g h2,#h h2{font-size:36px}#g input:not([type=checkbox]),.go{height:44px}:is(.row,.col,.pick){margin-top:10px;gap:8px}.st ul{margin-top:6px}.st li{padding:4px 0}.say .pr{margin:6px 0 8px}.pr b{font-size:40px}#bk{bottom:14px;right:140px}#snd{right:16px;bottom:14px}#jump{right:16px;top:10px}#stage.low .say p{margin-top:4px}}
+@media(min-aspect-ratio:6/5) and (max-height:520px){#g,#h{width:48vw;font-size:16px}#g h2,#h h2{font-size:36px}#g input:not([type=checkbox]),.go{height:44px}:is(.row,.col,.pick){margin-top:10px;gap:8px}.st ul{margin-top:6px}.st li{padding:4px 0}[data-s=week] ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-bottom:1px solid #6d5744}[data-s=week] li:last-child{border-bottom:0}[data-s=week] li{line-height:1.15;font-size:15px}.say .pr{margin:6px 0 8px}.pr b{font-size:40px}#bk{bottom:14px;right:140px}#snd{right:16px;bottom:14px}#jump{right:16px;top:10px}#stage.low .say p{margin-top:4px}}
 @media(max-aspect-ratio:6/5) and (max-height:690px){#stage.low .say h2{font-size:40px}#stage.low .st ul{margin-top:8px}#stage.low .st li{padding:7px 0;font-size:16px}}
 </style></head><body>
 <main><div id="ride"><div id="stage">
@@ -71,13 +71,14 @@ footer{padding:22px 24px}footer a{color:#fff6ea;font-size:15px;display:inline-fl
 <div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him in June 2011.</p></div>
 <div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
 <div class="say" id="f"><p>His dad always told him:</p><h2>“Don’t let good talent go to waste.”</h2></div>
+<div class="say" id="l"><p>Now Amir says:</p><h2><span>“Talent gets you noticed.</span> <span>Your standard keeps you there.”</span></h2></div>
 <div class="say" id="g">
 <form class="st" data-s="name"><h2>Put your name on the ball.</h2><div class="row"><input id="nm" name="name" aria-label="Your first name" placeholder="First name" maxlength="12" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" required><button class="go">Next</button></div><button type="button" class="alt" id="coach">I coach a team</button></form>
 <form class="st" data-s="sport" hidden><h2>What do you play, <i class="n"></i>?</h2><div class="pick"><button type="button" class="go" data-v="Pitcher">I pitch</button><button type="button" class="go" data-v="Two sports">Baseball and basketball</button></div></form>
 <form class="st" data-s="level" hidden><h2>Where do you play?</h2><div class="pick"><button type="button" class="go" data-v="High school">High school</button><button type="button" class="go" data-v="College">College</button><button type="button" class="go" data-v="Other" data-ink="">Somewhere else</button></div></form>
 <form class="st" data-s="goal" hidden><h2>What do you want to get better at?</h2><div class="row"><input name="goal" aria-label="What you want to get better at" placeholder="My curveball" maxlength="36" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
 <form class="st" data-s="hard" hidden><h2>What’s the hardest part right now?</h2><div class="row"><input name="hard" aria-label="The hardest part right now" placeholder="Staying calm" maxlength="300" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
-<form class="st" data-s="week" hidden><h2>Your week with Amir.</h2><p>Mostly online. He picks 10 athletes.</p><ul><li>30 minutes, just you and him</li><li>30 minutes going over your film</li><li>One hour with the group</li><li>Reach him directly at set times</li></ul><p class="pr"><b>$750</b><span>a month for at least 90 days. Free to apply.</span></p><button class="go">I’m in</button></form>
+<form class="st" data-s="week" hidden><h2>Your week with Amir.</h2><p>Mostly online. He picks 10 athletes.</p><ul><li>30 minutes, just you and him</li><li>30 minutes going over your film</li><li>One hour with the group</li><li>Reach him directly at set times</li><li>Your own goals, and he holds you to them</li><li>Help balancing two sports</li></ul><p class="pr"><b>$750</b><span>a month for at least 90 days. Free to apply.</span></p><button class="go">I’m in</button></form>
 <form class="st" data-s="who" hidden><h2>Are you 18?</h2><p>If you’re not, hand this to your parent.</p><div class="pick"><button type="button" class="go" data-v="Athlete, 18 or older">I’m 18 or older</button><button type="button" class="go" data-v="Parent or guardian">I’m the parent</button></div></form>
 <form class="st" data-s="org" hidden><h2>Put your team on the ball.</h2><div class="row"><input name="org" aria-label="Your school or team" placeholder="School or team" maxlength="18" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required><button class="go">Next</button></div></form>
 <form class="st" data-s="size" hidden><h2>How many athletes, and where?</h2><div class="col"><input name="athletes" type="number" inputmode="numeric" min="1" max="500" aria-label="How many athletes" placeholder="How many athletes" required><div class="row"><input name="city" aria-label="City and state" placeholder="City and state" maxlength="28" required><button class="go">Next</button></div></div></form>
@@ -401,7 +402,7 @@ let th=qs.has('h')?+qs.get('h'):-1;
 const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
 // 0..1 is the ride up to the broken glass, 1..END is his dad
 // LAST: the name on the ball. tw = seconds since they threw it
-const END=1640/1190,LAST=2080/1190,HOLD=120/1190,POP=.82;let dq=0,nq=0,tw=-1,name='',NB=null,y0=0,wk=0,sp=9,CARD=null,kbT=-9;
+const END=1640/1190,LAST=2370/1190,HOLD=120/1190,L0=END+HOLD,L1=L0+170/1190,N0=L1+HOLD,POP=.82;let dq=0,aq=0,nq=0,tw=-1,name='',NB=null,y0=0,wk=0,sp=9,CARD=null,kbT=-9;
 // A = the answers. ON BALL = what the marker has written so far
 let A={},ball={big:'',top:'',low:''},step='name',kind='athlete';
 const PATH={athlete:['name','sport','level','goal','hard','week','who','reach'],school:['org','size','plan','note','reach']};
@@ -508,7 +509,7 @@ function draw(){
  show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
  const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0);
- const fo=ss(.40,.48,dq)*(1-ss(.02,.18,nq));$('f').style.opacity=1-ss(.02,.18,nq);const see2=ss(.25,.55,nq),gn=ss(.40,.62,nq)*(tw<0?1:1-ss(0,.12,tw));show($('g'),gn,24*(1-ss(.40,.62,nq)));const hn=tw<0?0:ss(POP+.12,POP+.40,tw)*see2;show($('h'),hn,18*(1-hn));$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm&&!quiet?hk:-1,I||[0,0],vw,vh,m);puff(tw>=0&&!calm?tw-POP:-1,gx,gy,gu*2,vw,vh);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ const fa=1-ss(.02,.30,aq),fo=ss(.40,.48,dq)*fa;$('f').style.opacity=fa;const la=ss(.32,.46,aq)*(1-ss(.02,.18,nq))*ss(.7,.93,dq);show($('l'),la,0);[...$('l').lastChild.children].forEach((e,i)=>e.style.opacity=ss(0,1,(aq-.36-i*.28)/.2));const see2=ss(.25,.55,nq),gn=ss(.40,.62,nq)*(tw<0?1:1-ss(0,.12,tw));show($('g'),gn,24*(1-ss(.40,.62,nq)));const hn=tw<0?0:ss(POP+.12,POP+.40,tw)*see2;show($('h'),hn,18*(1-hn));$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm&&!quiet?hk:-1,I||[0,0],vw,vh,m);puff(tw>=0&&!calm?tw-POP:-1,gx,gy,gu*2,vw,vh);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
  if(!wide&&!CARD&&stage.classList.contains('low'))stage.style.setProperty('--gy',$(tw<0?'g':'h').offsetTop+'px');$('jump').style.visibility=nq>.12?'hidden':'visible';$('bk').style.visibility=nq>.4?'visible':'hidden';$('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
@@ -517,7 +518,7 @@ function loop(now){
  last=now;time+=dt;if(th<0){if(G>.89)th=0}else{const w=th;th+=dt;if(w<FL&&th>=FL)smash();if(!calm)ON.forEach((o,i)=>{if(w<FL+o&&th>=FL+o)thud(.75+i*.25)});if(G<.85)th=-1}
  const p=cl((G/.8-.17)/.56);if(p>0)bt+=dt;else bt=PER/2;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
  G+=(target()-G)*(1-Math.exp(-dt*9));
- {const w=th>FL+ON[2]+.7||(calm&&th>=0)?cl((G-1)/(END-1)):0;dq+=(w-dq)*(1-Math.exp(-dt*7));if(dq<.0005&&!w)dq=0;const v=dq>.93?cl((G-END-HOLD)/(LAST-END-HOLD)):0;nq+=(v-nq)*(1-Math.exp(-dt*7));if(nq<.0005&&!v)nq=0;
+ {const w=th>FL+ON[2]+.7||(calm&&th>=0)?cl((G-1)/(END-1)):0;dq+=(w-dq)*(1-Math.exp(-dt*7));if(dq<.0005&&!w)dq=0;const u=dq>.93?cl((G-L0)/(L1-L0)):0;aq+=(u-aq)*(1-Math.exp(-dt*7));if(aq<.0005&&!u)aq=0;const v=aq>.93?cl((G-N0)/(LAST-N0)):0;nq+=(v-nq)*(1-Math.exp(-dt*7));if(nq<.0005&&!v)nq=0;
   if(tw>=0){const o=tw;tw+=dt;if(o<POP&&tw>=POP){pop();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(o<POP+1&&tw>=POP+1)card()}
   const o=sp;sp+=dt;if(o<.3&&sp>=.3)write();wk+=((tw<0&&(step==='week'||step==='plan')?1:0)-wk)*(1-Math.exp(-dt*6))}
  if(ride.getBoundingClientRect().bottom<-40){requestAnimationFrame(loop);return}
@@ -541,20 +542,20 @@ $('g').querySelectorAll('.st').forEach(f=>{f.addEventListener('submit',e=>{e.pre
   if(step==='size'){sp=0;scratch()}else write();next()});
  f.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A[f.dataset.s]=b.dataset.v;if(step!=='who'){sp=0;scratch()}next()})});
 // straight to the ball, past the story
-$('jump').onclick=()=>{scrollTo(0,ride.offsetTop+ride.offsetHeight-stage.clientHeight);th=99;G=LAST;dq=1;nq=1;NB=null;stage.classList.add('cut');setTimeout(()=>stage.classList.remove('cut'),800);open(step)};
+$('jump').onclick=()=>{scrollTo(0,ride.offsetTop+ride.offsetHeight-stage.clientHeight);th=99;G=LAST;dq=1;aq=1;nq=1;NB=null;stage.classList.add('cut');setTimeout(()=>stage.classList.remove('cut'),800);open(step)};
 $('coach').onclick=()=>{kind='school';A={};sp=0;open('org')};
 $('bk').onclick=()=>{const p=PATH[kind],i=p.indexOf(step);if(i>0)open(p[i-1]);else{kind='athlete';A={};inp.value='';sp=0;open('name')}};
 $('ov').onclick=()=>{kind='athlete';A={};tw=-1;sp=0;pic1=null;$('g').querySelectorAll('input').forEach(i=>{i.value='';i.checked=false});open('name')};
 // a picture of the finished ball to keep or post
 let pic1=null;
-function card(){if(!ok)return;const k=[nq,tw,wk,sp,NB,dq,time];CARD={w:540,h:675};nq=1;tw=-1;wk=0;sp=9;dq=1;time=0;NB=null;draw();
+function card(){if(!ok)return;const k=[nq,tw,wk,sp,NB,dq,time,aq];CARD={w:540,h:675};nq=1;tw=-1;wk=0;sp=9;dq=1;aq=1;time=0;NB=null;draw();
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.drawImage(cv,0,0,1080,1350);const g=x.createLinearGradient(0,900,0,1350);g.addColorStop(0,'rgba(6,4,3,0)');g.addColorStop(.45,'rgba(6,4,3,.86)');g.addColorStop(1,'#060403');x.fillStyle=g;x.fillRect(0,900,1080,450);
  x.fillStyle='#fff6ea';x.textAlign='center';x.font='800 132px "Saira Extra Condensed",Impact,sans-serif';x.fillText('Amir’s got my ball.',540,1210);x.font='500 38px Saira,sans-serif';x.fillText('The AG Standard with Amir Garrett',540,1280);
- CARD=null;[nq,tw,wk,sp,NB,dq,time]=k;draw();c.toBlob(b=>{pic1=b;if(still)window.cardURL=c.toDataURL('image/jpeg',.9)},'image/png')}
+ CARD=null;[nq,tw,wk,sp,NB,dq,time,aq]=k;draw();c.toBlob(b=>{pic1=b;if(still)window.cardURL=c.toDataURL('image/jpeg',.9)},'image/png')}
 $('sv').onclick=async()=>{if(!pic1)return;const f=new File([pic1],'my-ball.png',{type:'image/png'});
  if(!fine&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(pic1);a.download='my-ball.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 const toss2=()=>{stage.classList.add('low');$('hh').textContent=`Amir’s got your ball, ${A.name||A.org}.`;$('bk').hidden=true};window.mkCard=still?card:null;
-if(still){window.seek=(a,b,c,d,e,f=-1,k=0,n=0,t=-1,ans={},st='name')=>{th=f;dq=k;nq=n;tw=t;A=ans;kind=ans.org?'school':'athlete';write();NB=null;open(st,1);wk=st==='week'||st==='plan'?1:0;if(t>=0)toss2();G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
+if(still){window.seek=(a,b,c,d,e,f=-1,k=0,n=0,t=-1,ans={},st='name',l=n)=>{th=f;dq=k;nq=n;aq=l;tw=t;A=ans;kind=ans.org?'school':'athlete';write();NB=null;open(st,1);wk=st==='week'||st==='plan'?1:0;if(t>=0)toss2();G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
 }
 </script></body></html>
