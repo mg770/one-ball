@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html{background:#0b0806}
 body{margin:0;background:#0b0806;color:#fff6ea;font:500 18px/1.45 Saira,"Helvetica Neue",sans-serif;color-scheme:dark}
-#ride{height:1290vh;position:relative}
+#ride{height:1740vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #bits{z-index:1;pointer-events:none}
@@ -23,6 +23,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #num small{font-size:38px;line-height:1}
 .cr{display:block;font-size:13px;line-height:1.45;color:#fff6ea}.cr a{color:inherit;pointer-events:auto}
 #a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#f p{margin:0 0 12px}#f h2 span{opacity:0}
 #a .cr{margin-top:14px;max-width:34ch}
 #ce,#cf{position:absolute;z-index:2;left:24px;right:150px;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}
 #cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
@@ -43,13 +44,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 }
 </style></head><body>
 <main id="ride"><div id="stage">
-<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you."></canvas>
+<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you. Then it goes quiet, and the ball rolls to a stop on the dirt under one light."></canvas>
 <canvas id="bits" aria-hidden="true"></canvas>
 <div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><small class="cr">St. John’s, January 2013. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_for_the_St._John%27s_Red_Storm.jpg">Marianne O’Leary</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small></div>
 <div class="say" id="a2"><h2>He didn’t play high school baseball.</h2><img src="camp.jpg" width="350" height="320" alt="Amir Garrett as a teenager in a gym, wearing an All-American Camp basketball jersey"></div>
 <div class="say" id="b"><h2>Then his dad talked him into a baseball workout.</h2></div>
 <div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him in June 2011.</p></div>
 <div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
+<div class="say" id="f"><p>His dad always told him:</p><h2>“Don’t let good talent go to waste.”</h2></div>
 <small class="cr" id="ce">Pitching for the Reds, June 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_6.19.21.jpg">Ryan Casey Aguinaldo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and darkened</small>
 <small class="cr" id="cf">Cincinnati, 2018. Photos <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(30415071947).jpg">1</a>, <a href="https://commons.wikimedia.org/wiki/File:CINvARI_-_Amir_Garrett_(44631126214).jpg">2</a>: Hayden Schiff, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small>
 <div id="cue">Scroll slowly</div>
@@ -60,7 +62,7 @@ precision highp float;
 out vec4 o;
 uniform sampler2D PH;uniform vec4 PV,PU;uniform vec2 PM,IN;
 uniform vec2 R,OFF; uniform float T,LY,LINE,SKIN,SEW,NIGHT,DIST,FOC,PX,CAMY,BLUR;
-uniform vec4 CR;uniform vec3 CG,BL,FC;uniform vec2 LT;uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
+uniform vec4 CR;uniform vec3 CG,BL,FC;uniform vec3 LT;uniform vec2 QT;uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
 const float E=.115,K=-.28;
 float h1(float n){return fract(sin(n)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -209,7 +211,7 @@ void glass(vec2 f,out vec2 of,out float ln,out float br,out float fr,out float s
  float rc=CG.x*(.62+.75*vn(vec3(normalize(d)*3.2,4.)));fr=smoothstep(rc,rc*.70,r)*on;}
 void main(){
  vec2 fc=gl_FragCoord.xy,of=vec2(0);float ln=0.,br=0.,fz=0.,sh=0.;
- if(CR.w>0.){glass(fc,of,ln,br,fz,sh);
+ if(CR.w>0.){glass(fc,of,ln,br,fz,sh);ln*=LT.z;br*=LT.z;fz*=LT.z;sh*=LT.z;
   // the glass breaks, his face does not: pieces over it lie flat and their cracks stay thin
   float face=smoothstep(1.15,2.3,length(fc-FC.xy)/FC.z);of*=face;br*=face;ln*=mix(.30,1.,face);sh*=mix(.25,1.,face);fc+=of;}
  vec2 uv=(fc*2.-R)/min(R.x,R.y);vec2 sv=uv;uv-=OFF;
@@ -249,6 +251,15 @@ void main(){
   f*=smoothstep(26.,7.,t);
   col=mix(mix(col,f,smoothstep(26.,9.,t)),col,NIGHT*NIGHT*(3.-2.*NIGHT));
  }
+ // after the noise: dark, one small light, infield dirt
+ if(QT.x>.5){col=vec3(.0035,.0028,.0024)+vec3(.050,.034,.020)*smoothstep(.75,.0,abs(uv.x)/(1.1-uv.y*.35))*smoothstep(-.2,1.6,uv.y)*(.5+.4*vn(vec3(uv*1.4,T*.07)));
+  if(rd.y<0.){float t=-ro.y/rd.y;vec3 p=ro+rd*t;float fw=t/(min(R.x,R.y)*.5*FOC)/max(-rd.y,.06);
+   float n1=vn(vec3(p.xz*1.3,3.)),n2=vn(vec3(p.xz*7.,5.)),n3=vn(vec3(p.xz*31.,8.));float fine=smoothstep(.09,.01,fw);
+   vec3 dirt=mix(vec3(.215,.098,.046),vec3(.36,.185,.095),n1*.5+n2*.3+n3*.2)*(1.-.42*fine*smoothstep(.62,.80,n3))*(1.+.35*fine*smoothstep(.72,.86,vn(vec3(p.xz*19.,1.))));
+   vec2 q=p.xz-vec2(0.,.1);float pool=smoothstep(4.6,.4,length(q*vec2(1.,.8)));pool*=pool;
+   vec2 so=p.xz-C.xz-vec2(.34,-.12);float d=length(so*vec2(.86,1.));
+   float sh=1.-.86*smoothstep(1.25,.35,d);sh*=1.-.85*exp(-dot(p.xz-C.xz,p.xz-C.xz)*5.);
+   col=mix(col,dirt*(pool*1.9*sh+.012),smoothstep(24.,12.,t));}}
  // dust hanging in the light
  for(int i=0;i<3;i++){float z=3.+float(i)*2.3;vec2 q=uv*z+vec2(T*.03*(1.+float(i)*.4),-T*.05-C.y*.12);vec2 id=floor(q);vec2 f=fract(q)-.5;float r=h2(id+float(i)*17.);
   if(r>.62){vec2 c=(vec2(h2(id+3.),h2(id+5.))-.5)*.7;float l=length(f-c);float rad=.018+.05*h2(id+8.)*(i==0?1.:.5);
@@ -260,7 +271,9 @@ void main(){
   S s=skin(transpose(Q)*G,true);vec3 N=normalize(Q*s.n);
   vec3 b=lit(pos,N,G,-rd,s);
   float fl=clamp((pos.y)*.9,0.,1.);b*=mix(mix(.35,1.,smoothstep(0.,.75,fl)),1.,NIGHT);
+  if(QT.x>.5)b*=vec3(1.06,.93,.78)*mix(.16,.92,smoothstep(-.95,.55,G.y));
   col=mix(col,b,cov);}
+ if(QT.x>.5)col*=QT.y;
  // words stay readable: soft shade behind them
  col*=1.-.34*smoothstep(.35,1.,length(bg*vec2(.8,.85)));
  col*=1.18;col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
@@ -311,7 +324,7 @@ if(ok){
  const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(h));ok=false}return h};
  const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
  gl.attachShader(P,mk(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(P);gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());
- for(const n of['LT','FC','CR','CG','BL','IN','PH','PV','PU','PM','LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
+ for(const n of['QT','LT','FC','CR','CG','BL','IN','PH','PV','PU','PM','LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
 }
 const TEX=[];
 if(ok)PHOTOS.forEach((src,i)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
@@ -348,7 +361,10 @@ const T2=.55,FL=T2+.42; // he holds it while the room goes dark, then about .4 s
 const ON=[.72,1.24,1.76]; // seconds after the smash when the lights hit
 let th=qs.has('h')?+qs.get('h'):-1;
 const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
-const target=()=>cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
+// 0..1 is the ride up to the broken glass, 1..END is his dad
+const END=1640/1190;let dq=0;
+const WORDS=(()=>{const h=$('f').querySelector('h2'),t=h.textContent;h.setAttribute('aria-label',t);h.textContent='';return t.split(' ').map((w,i)=>{if(i)h.append(' ');const e=document.createElement('span');e.setAttribute('aria-hidden','true');e.textContent=w;h.append(e);return e})})();
+const target=()=>END*cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
 const show=(el,v,dy)=>{el.style.opacity=v;el.style.transform=`translateY(${dy}px)`;el.style.visibility=v<.01?'hidden':'visible'};
 // loose glass, thrown at you and falling
 const bc=$('bits'),bx=bc.getContext('2d'),BITS=[...Array(70)].map((_,i)=>{const f=k=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};return{a:f(1)*6.283,v:.25+1.5*f(2)**2,z:f(3)**3,s:.010+.030*f(4)**2,w:(f(5)-.5)*16,l:f(6),k:[f(7),f(8),f(9)],d:f(10)*.03}});let bitsOn=false;
@@ -367,9 +383,9 @@ function draw(){
  const idle=roll,home=Math.round(idle/6.28318)*6.28318;
  let ax=mix(idle,home,lift),ay=mix(.35,0,lift),az=mix(.25,.62,lift);
  ay+=ss(.36,.80,p)*(6.28318+.55);ax+=ss(.55,.80,p)*.42;az+=ss(.5,.8,p)*-.5;ax-=spin+(th>T2?Math.min(th-T2,2)*17:0);
- const M=mul(rx(ax),mul(ry(ay),rz(az)));
+ let M=mul(rx(ax),mul(ry(ay),rz(az)));
  let dist=mix(wide?9.6:9.2,wide?7.4:7.6,ss(.08,.42,p))*mix(1,.82,ss(.79,.93,p));
- const foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6)),camy=mix(1.85,2.55,lift);
+ let foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6));let camy=mix(1.85,2.55,lift),cy1=y,cx1=0;
  let off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
  // photo in, ball, photo out: one ball, always in the same place
  const vw=stage.clientWidth,vh=stage.clientHeight;let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0,ps,px,py,fly=0,cr=0,I=[0,0],fc=[0,0,1],lt=1,rush=0;
@@ -391,15 +407,18 @@ function draw(){
   if(pic===0){hole=ka<.30?0:S*ss(.30,.44,ka);if(ka>.46)hole=mix(S,far,ss(.46,.84,ka)**1.6);pa=1;shade=1-ss(.30,.60,ka)}
   else{hole=S;inner=ss(.72,.90,ko);pa=ss(0,.30,ko);shade=ss(.45,.85,ko)}
  }
+ const quiet=dq>.24;lt*=1-ss(0,.21,dq);
+ if(quiet){pic=-1;fly=0;const u=1-(1-cl((dq-.24)/.30))**2.6,x=calm?0:-(wide?3.4:2.9)*(1-u);cx1=x;cy1=1;camy=2.35;dist=wide?9.2:9.6;off=wide?[.50*asp,-.02]:[0,-.42*Math.max(.46/asp,.62)];M=mul(rz(-x),mul(rx(.55),mul(ry(.75),rz(.35))))}
  if(ok){const g=gl,dp=W/vw,tx=pic>=0&&TEX[pic];
   if(tx){const P=PIC[pic],sc=ps/P.b[2]*dp;g.bindTexture(g.TEXTURE_2D,tx);g.uniform4f(U.PV,px*dp,H-py*dp,1/(P.w*sc),1/(P.h*sc));g.uniform4f(U.PU,P.b[0]/P.w,P.b[1]/P.h,hole*dp,pa);g.uniform2f(U.PM,pic,shade);g.uniform2f(U.IN,inner,Math.max(0,hole-S)*.30*dp)}
-  else g.uniform4f(U.PU,0,0,0,0);const br=th>=0&&(calm||hk>=0);g.uniform2f(U.LT,lt,rush);g.uniform3f(U.FC,fc[0]*dp,H-fc[1]*dp,fc[2]*dp);g.uniform3f(U.BL,X*dp||0,H-Y*dp||0,fly?S*dp:0);g.uniform4f(U.CR,I[0]*dp,H-I[1]*dp,m*dp,!br?0:calm?9:.22+hk*13);g.uniform3f(U.CG,cr/m,br&&!calm?.30*Math.exp(-hk/.05):0,dp);
+  else g.uniform4f(U.PU,0,0,0,0);const br=!quiet&&th>=0&&(calm||hk>=0);g.uniform3f(U.LT,lt,rush,1-ss(.04,.22,dq));g.uniform2f(U.QT,quiet?1:0,ss(.25,.44,dq));g.uniform3f(U.FC,fc[0]*dp,H-fc[1]*dp,fc[2]*dp);g.uniform3f(U.BL,X*dp||0,H-Y*dp||0,fly?S*dp:0);g.uniform4f(U.CR,I[0]*dp,H-I[1]*dp,m*dp,!br?0:calm?9:.22+hk*13);g.uniform3f(U.CG,cr/m,br&&!calm?.30*Math.exp(-hk/.05):0,dp);
   cv.style.transform=br&&!calm&&hk<.6?`translate(${Math.sin(hk*95)*m*.028*Math.exp(-hk*8)}px,${Math.cos(hk*83)*m*.034*Math.exp(-hk*8)}px) scale(${1+.09*Math.exp(-hk*7)})`:'';g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
-  g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,0,y,0);
+  g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,cx1,cy1,0);
   g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
  show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
- const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0),ec=hit?0:ss(.72,.92,ko),cf=$('cf');cf.style.opacity=+hit;cf.style.visibility=hit?'visible':'hidden';bits(hit&&!calm?hk:-1,I||[0,0],vw,vh,m);$('ce').style.opacity=ec;$('ce').style.visibility=ec<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0),ec=hit?0:ss(.72,.92,ko),cf=$('cf');const co=hit?1-ss(.02,.16,dq):0;cf.style.opacity=co;cf.style.visibility=co>.01?'visible':'hidden';
+ const fo=ss(.40,.48,dq);$('f').style.opacity=1;$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm?hk:-1,I||[0,0],vw,vh,m);$('ce').style.opacity=ec;$('ce').style.visibility=ec<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
  $('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
@@ -408,7 +427,8 @@ function loop(now){
  last=now;time+=dt;if(th<0){if(G>.89)th=0}else{const w=th;th+=dt;if(w<FL&&th>=FL)smash();if(!calm)ON.forEach((o,i)=>{if(w<FL+o&&th>=FL+o)thud(.75+i*.25)});if(G<.85)th=-1}
  const p=cl((G/.8-.17)/.56);if(p>0)bt+=dt;else bt=PER/2;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
  G+=(target()-G)*(1-Math.exp(-dt*9));
+ {const w=th>FL+ON[2]+.7||(calm&&th>=0)?cl((G-1)/(END-1)):0;dq+=(w-dq)*(1-Math.exp(-dt*7));if(dq<.0005&&!w)dq=0}
  const ph=draw();if(ph<bp&&a<.5&&p>.01&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
-if(still){window.seek=(a,b,c,d,e,f=-1)=>{th=f;G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
+if(still){window.seek=(a,b,c,d,e,f=-1,k=0)=>{th=f;dq=k;G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
 }
 </script></body></html>
