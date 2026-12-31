@@ -23,33 +23,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #num small{font-size:38px;line-height:1}
 #a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #f p{margin:0 0 12px}#f h2 span{opacity:0}
-#cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
+#cue{pointer-events:none;position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
 #snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
 #snd:hover{background:#fff6ea;color:#0b0806}
 #snd:focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}
-#g form{display:flex;gap:10px;margin-top:18px}#g form,#h .go{pointer-events:auto}#h .go{margin-top:20px}
-input,select,textarea{font:inherit;color:#fff6ea;background:#1b130d;border:1.5px solid #9b8369;border-radius:10px;padding:0 16px;height:56px;width:100%;min-width:0;margin:0;appearance:none;-webkit-appearance:none}
-textarea{height:auto;padding:14px 16px;resize:vertical;display:block}::placeholder{color:#d3c3ae;opacity:1}
-select{background:#1b130d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff6ea' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:42px}
-option{background:#1b130d;color:#fff6ea}
-#g input{flex:1;background:rgba(11,8,6,.86)}
+#g .st,#h .go{pointer-events:auto}.st{animation:up .45s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}.st h2 i{font-style:normal}
+.row{display:flex;gap:10px;margin-top:18px}.row input{flex:1}.col{display:grid;gap:10px;margin-top:18px}.col .row{margin:0}.pick{display:grid;gap:10px;margin-top:18px}.two{grid-template-columns:1fr 1fr}
+.alt{font:inherit;background:none;border:0;color:#fff6ea;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;margin-top:8px;cursor:pointer}
+.st ul{list-style:none;margin:14px 0 0;padding:0}.st li{padding:9px 0;border-top:1px solid #6d5744}.st li:last-child{border-bottom:1px solid #6d5744}
+.say .pr{display:flex;align-items:center;gap:12px;margin:14px 0 16px;max-width:none}.pr b{font:800 54px/1 "Saira Extra Condensed",Impact,sans-serif}.pr span{line-height:1.3}
+.low{--low:1}.st[data-s=week] .go,.st[data-s=plan] .go{width:100%}
+#bk{position:absolute;z-index:2;left:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}#bk:hover{background:#fff6ea;color:#0b0806}
+.go.ln{background:rgba(11,8,6,.86);color:#fff6ea;border:1.5px solid #9b8369}
+@media(max-aspect-ratio:6/5){#stage.low #g,#stage.low #h{top:auto;bottom:78px}#stage.low::before{background:linear-gradient(rgba(6,4,3,0) calc(var(--gy,400px) - 130px),rgba(6,4,3,.84) calc(var(--gy,400px) + 6px),#060403 calc(var(--gy,400px) + 150px))}}
+input{font:inherit;color:#fff6ea;background:#1b130d;border:1.5px solid #9b8369;border-radius:10px;padding:0 16px;height:56px;width:100%;min-width:0;margin:0;appearance:none;-webkit-appearance:none}
+::placeholder{color:#d3c3ae;opacity:1}#g input:not([type=checkbox]){background:rgba(11,8,6,.86)}
 .go{flex:none;font:inherit;height:56px;padding:0 20px;border:0;border-radius:10px;background:#fff6ea;color:#0b0806;cursor:pointer;white-space:nowrap}.go:hover{background:#ffd9b5}
-:is(input,select,textarea,.go,.tabs button,footer a):focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}#ah:focus{outline:0}
-#stage.kb::before{opacity:0}#stage.kb .say{top:14px}#stage.kb .say h2{font-size:34px}#stage.kb #g form{margin-top:12px}
-#apply{position:relative;z-index:3;background:linear-gradient(#0b0806,#21130b 30%,#0b0806);padding:88px 24px 0}
-.in{max-width:1280px;margin:0 auto;display:grid;gap:40px}[hidden]{display:none!important}
-#apply h2{font:800 clamp(54px,15vw,64px)/.94 "Saira Extra Condensed",Impact,sans-serif;margin:0 0 18px}
-.pitch p{margin:0;max-width:34em}.pitch ul{list-style:none;margin:22px 0;padding:0;max-width:34em}.pitch li{padding:12px 0;border-top:1px solid #5a4636}.pitch li:last-child{border-bottom:1px solid #5a4636}
-.pr b{font:800 54px/1 "Saira Extra Condensed",Impact,sans-serif;margin-right:4px}
-.tabs{display:flex;gap:8px;margin-bottom:26px}.tabs button{flex:1;font:inherit;height:52px;border-radius:10px;border:1.5px solid #9b8369;background:none;color:#fff6ea;cursor:pointer}.tabs button[aria-pressed=true]{background:#fff6ea;color:#0b0806;border-color:#fff6ea}
-.fm form{display:grid;gap:20px}.fm label{display:grid;gap:8px;align-content:start}.ck{grid-template-columns:28px 1fr;gap:14px!important;align-items:start}
-.ck input{width:28px;height:28px;padding:0;border-radius:6px;cursor:pointer}.ck input:checked{background:#fff6ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M7 14.5l5 5 9.500-11' fill='none' stroke='%230b0806' stroke-width='3.500'/%3E%3C/svg%3E") center/100%}
-.msg{margin:0;min-height:1.45em;font-size:20px}footer{max-width:1280px;margin:56px auto 0;padding:0 0 26px}footer a{color:#fff6ea;font-size:15px;display:inline-flex;min-height:44px;align-items:center}
-@media(max-width:380px){#g .go{padding:0 14px}}
-@media(min-width:700px){.fm form{grid-template-columns:1fr 1fr}.w{grid-column:1/-1}#apply{padding-inline:6vw}#g form{max-width:560px}}
-@media(min-width:1000px){.in{grid-template-columns:5fr 6fr;gap:80px}#apply{padding-top:120px}#apply h2{font-size:104px}.pitch{position:sticky;top:90px;align-self:start}.pitch p{font-size:21px}}
+:is(input,.go,.alt,#bk,footer a):focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}.st h2:focus{outline:0}
+#stage.kb::before{opacity:0}#stage.kb .say{top:14px}#stage.kb .say h2{font-size:34px}#stage.kb :is(.row,.col){margin-top:12px}#stage.kb .col .row{margin:0}#stage.kb :is(.alt,#bk,#snd){display:none}[hidden]{display:none!important}
+.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:44px}
+.ck input{width:28px;height:28px;padding:0;border-radius:6px;cursor:pointer;background:rgba(11,8,6,.86)}#g .ck input:checked{background:#fff6ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M7 14.5l5 5 9.500-11' fill='none' stroke='%230b0806' stroke-width='3.500'/%3E%3C/svg%3E") center/100%}
+footer{padding:22px 24px}footer a{color:#fff6ea;font-size:15px;display:inline-flex;min-height:44px;align-items:center}
+@media(prefers-reduced-motion:reduce){.st{animation:none}}
 @media(max-aspect-ratio:6/5){#a{top:auto;bottom:92px}}
-@media(min-width:700px) and (max-aspect-ratio:6/5){.say h1,.say h2{font-size:84px;max-width:11em}#a2 img{height:250px}.say p{font-size:23px}}
+@media(min-width:700px) and (max-aspect-ratio:6/5){#g,#h{max-width:640px}.say h1,.say h2{font-size:84px;max-width:11em}#a2 img{height:250px}.say p{font-size:23px}}
 @media(min-aspect-ratio:6/5){
  #a2 img{height:min(300px,34svh);margin-top:clamp(14px,3.4svh,34px)}
  #stage::before{background:linear-gradient(90deg,rgba(7,5,4,.42),rgba(7,5,4,0) 52%)}
@@ -59,9 +56,12 @@ option{background:#1b130d;color:#fff6ea}
  #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
+@media(min-aspect-ratio:6/5){.st,#h .pick{max-width:480px}.pr b{font-size:64px}#bk{left:auto;right:176px;bottom:26px}footer{padding-inline:max(6vw,calc(50vw - 640px))}}
+@media(min-aspect-ratio:6/5) and (max-height:520px){#g,#h{width:48vw;font-size:16px}#g h2,#h h2{font-size:36px}#g input:not([type=checkbox]),.go{height:44px}:is(.row,.col,.pick){margin-top:10px;gap:8px}.st ul{margin-top:6px}.st li{padding:4px 0}.say .pr{margin:6px 0 8px}.pr b{font-size:40px}#bk{bottom:14px;right:140px}#snd{right:16px;bottom:14px}}
+@media(max-aspect-ratio:6/5) and (max-height:690px){#stage.low .say h2{font-size:40px}#stage.low .st ul{margin-top:8px}#stage.low .st li{padding:7px 0;font-size:16px}}
 </style></head><body>
 <main><div id="ride"><div id="stage">
-<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you. Then it goes quiet, and the ball rolls to a stop on the dirt under one light. You write your name on it and throw it into his glove."></canvas>
+<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds. He throws it at the screen and the glass breaks. The lights come up and he is jogging straight at you. Then it goes quiet, and the ball rolls to a stop on the dirt under one light. Your answers are written on it, and you throw it into his glove."></canvas>
 <canvas id="bits" aria-hidden="true"></canvas>
 <div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1></div>
 <div class="say" id="a2"><h2>He didn’t play high school baseball.</h2><img src="camp.jpg" width="350" height="320" alt="Amir Garrett as a teenager in a gym, wearing an All-American Camp basketball jersey"></div>
@@ -69,44 +69,25 @@ option{background:#1b130d;color:#fff6ea}
 <div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him in June 2011.</p></div>
 <div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
 <div class="say" id="f"><p>His dad always told him:</p><h2>“Don’t let good talent go to waste.”</h2></div>
-<div class="say" id="g"><h2 id="gh">Put your name on the ball.</h2>
-<form id="gf" onsubmit="return false"><input id="nm" aria-labelledby="gh" placeholder="First name" maxlength="12" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button class="go" type="submit">Throw it to Amir</button></form></div>
-<div class="say" id="h" aria-live="polite"><h2 id="hh"></h2><p>Now tell him about yourself.</p><button class="go" id="ap" type="button">Apply now</button></div>
+<div class="say" id="g">
+<form class="st" data-s="name"><h2>Put your name on the ball.</h2><div class="row"><input id="nm" name="name" aria-label="Your first name" placeholder="First name" maxlength="12" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" required><button class="go">Next</button></div><button type="button" class="alt" id="coach">I coach a team</button></form>
+<form class="st" data-s="sport" hidden><h2>What do you play, <i class="n"></i>?</h2><div class="pick"><button type="button" class="go" data-v="Pitcher">I pitch</button><button type="button" class="go" data-v="Two sports">Baseball and basketball</button></div></form>
+<form class="st" data-s="level" hidden><h2>Where do you play?</h2><div class="pick"><button type="button" class="go" data-v="High school">High school</button><button type="button" class="go" data-v="College">College</button><button type="button" class="go" data-v="Other" data-ink="">Somewhere else</button></div></form>
+<form class="st" data-s="goal" hidden><h2>What do you want to get better at?</h2><div class="row"><input name="goal" aria-label="What you want to get better at" placeholder="My curveball" maxlength="36" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
+<form class="st" data-s="hard" hidden><h2>What’s the hardest part right now?</h2><div class="row"><input name="hard" aria-label="The hardest part right now" placeholder="Staying calm" maxlength="300" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
+<form class="st" data-s="week" hidden><h2>Your week with Amir.</h2><ul><li>30 minutes, just you and him</li><li>30 minutes going over your film</li><li>One hour with all 10 athletes</li></ul><p class="pr"><b>$750</b><span>a month for at least 90 days, if Amir picks you</span></p><button class="go">I’m in</button></form>
+<form class="st" data-s="who" hidden><h2>Are you 18?</h2><p>If you’re not, hand this to your parent.</p><div class="pick"><button type="button" class="go" data-v="Athlete, 18 or older">I’m 18 or older</button><button type="button" class="go" data-v="Parent or guardian">I’m the parent</button></div></form>
+<form class="st" data-s="org" hidden><h2>Put your team on the ball.</h2><div class="row"><input name="org" aria-label="Your school or team" placeholder="School or team" maxlength="18" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required><button class="go">Next</button></div></form>
+<form class="st" data-s="size" hidden><h2>How many athletes, and where?</h2><div class="col"><input name="athletes" type="number" inputmode="numeric" min="1" max="500" aria-label="How many athletes" placeholder="How many athletes" required><div class="row"><input name="city" aria-label="City and state" placeholder="City and state" maxlength="28" required><button class="go">Next</button></div></div></form>
+<form class="st" data-s="plan" hidden><h2>A weekend with Amir.</h2><ul><li>Saturday: pitching and mental toughness</li><li>Sunday: game strategy and bullpens</li><li>Time with your players and coaches</li></ul><p class="pr"><span>The price depends on your team and your dates.</span></p><button class="go">Sounds good</button></form>
+<form class="st" data-s="note" hidden><h2>What does your team need?</h2><div class="col"><input name="dates" aria-label="Dates you want, if you know them" placeholder="Dates, if you know them" maxlength="140"><div class="row"><input name="note" aria-label="What your team needs" placeholder="What your team needs" maxlength="600" required><button class="go">Next</button></div></div></form>
+<form class="st" data-s="reach" hidden><h2>Where can Amir reach you?</h2><div class="col"><input name="full" aria-label="Your full name" placeholder="Your full name" maxlength="100" autocomplete="name" required><input name="email" type="email" aria-label="Your email" placeholder="Your email" maxlength="160" autocomplete="email" required><label class="ck"><input type="checkbox" required><span>Amir’s team may contact me.</span></label><button class="go">Throw it to Amir</button></div></form></div>
+<div class="say" id="h" aria-live="polite"><h2 id="hh"></h2><p>This page is a preview, so nothing was sent.</p><div class="pick two"><button class="go" id="sv" type="button">Save my ball</button><button class="go ln" id="ov" type="button">Start over</button></div></div>
+<button id="bk" type="button" hidden>Back</button>
 <div id="cue">Scroll slowly</div>
 <button id="snd" type="button" aria-pressed="false">Sound on</button>
 </div></div>
-<section id="apply"><div class="in">
-<div class="pitch"><h2 id="ah" tabindex="-1">Work with Amir.</h2>
-<div data-for="athlete"><p>He takes 10 athletes. High school and college pitchers, and athletes who play both baseball and basketball.</p>
-<ul><li>30 minutes a week with Amir, one on one</li><li>30 minutes a week going over your film</li><li>One hour a week with the whole group</li></ul>
-<p class="pr"><b>$750</b> a month, 90 days to start</p></div>
-<div data-for="school" hidden><p>Amir comes to your school or team for a weekend.</p>
-<ul><li>Saturday: pitching, preparation and mental toughness</li><li>Sunday: game strategy, bullpens and feedback for each pitcher</li><li>Time with your players and your coaches</li></ul>
-<p class="pr">The price depends on your team and your dates.</p></div></div>
-<div class="fm"><div class="tabs" role="group" aria-label="Who is applying"><button type="button" data-tab="athlete" aria-pressed="true">Athlete</button><button type="button" data-tab="school" aria-pressed="false">School or team</button></div>
-<form data-for="athlete" onsubmit="return false">
-<label>Athlete’s first name<input id="fn" name="athlete" maxlength="100" required></label>
-<label>I am<select name="role" required><option value="">Choose one</option><option>The athlete, 18 or older</option><option>A parent or guardian</option></select></label>
-<label>Your full name<input name="name" maxlength="100" autocomplete="name" required></label>
-<label>Your email<input name="email" type="email" maxlength="160" autocomplete="email" required></label>
-<label>Level<select name="level" required><option value="">Choose one</option><option>High school</option><option>College</option><option>Other competitive level</option></select></label>
-<label>Sport<select name="sport" required><option value="">Choose one</option><option>Baseball pitcher</option><option>Baseball and basketball</option></select></label>
-<label class="w">What are your goals?<textarea name="goals" rows="3" maxlength="1600" required></textarea></label>
-<label class="w">What is your biggest challenge?<textarea name="challenge" rows="3" maxlength="1600" required></textarea></label>
-<label class="ck w"><input type="checkbox" required><span>I understand it is $750 a month for at least 90 days if I am accepted.</span></label>
-<label class="ck w"><input type="checkbox" required><span>I am 18 or older, and Amir’s team may contact me.</span></label>
-<button class="go w" type="submit">Send to Amir</button><p class="msg w" role="status"></p></form>
-<form data-for="school" onsubmit="return false" hidden>
-<label>Your name<input name="name" maxlength="100" autocomplete="name" required></label>
-<label>Work email<input name="email" type="email" maxlength="160" autocomplete="email" required></label>
-<label>School or team<input name="organization" maxlength="140" autocomplete="organization" required></label>
-<label>City and state<input name="location" maxlength="120" required></label>
-<label>Dates you want<input name="dates" maxlength="140"></label>
-<label>How many athletes?<input name="athletes" type="number" inputmode="numeric" min="1" max="500" required></label>
-<label class="w">Tell Amir about your team<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
-<label class="ck w"><input type="checkbox" required><span>Amir’s team may contact me about this.</span></label>
-<button class="go w" type="submit">Send to Amir</button><p class="msg w" role="status"></p></form></div>
-</div><footer><a href="credits.html">Photo credits</a></footer></section></main>
+<footer><a href="credits.html">Photo credits</a></footer></main>
 <script id="fs" type="x-shader">#version 300 es
 precision highp float;
 out vec4 o;
@@ -201,8 +182,8 @@ S skin(vec3 p,bool fine){
  }
  // a name in marker, on the widest clean piece of leather
  if(NA>0.){vec3 c=vec3(.70710678,.70710678,0.),up=vec3(-.70710678,.70710678,0.);float f=dot(p,c);
-  if(f>.3){vec2 t=vec2(atan(-p.z,f)/1.7+.5,.5-asin(clamp(dot(p,up),-1.,1.))/.85);
-   if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.){float k=textureLod(NM,t,log2(max(PX*602.,1.))).r*NA;k*=mix(1.,.95+.05*vn(p*90.),vis);s.a=mix(s.a,vec3(.004,.005,.018),k*.985);s.r=mix(s.r,.62,k);}}}
+  if(f>.3){vec2 t=vec2(atan(-p.z,f)/1.7+.5,.5-asin(clamp(dot(p,up),-1.,1.))/1.1);
+   if(t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.){float k=textureLod(NM,t,log2(max(PX*602.,1.))).r*NA;k*=mix(1.,.95+.05*vn(p*90.),vis);s.a=mix(s.a,vec3(.004,.005,.018),k*.985);s.r=mix(s.r,.95,k);}}}
  s.n=normalize(s.n);return s;}
 float ggx(float nh,float r){float a=r*r;a*=a;float k=nh*nh*(a-1.)+1.;return a/(3.14159*k*k);}
 vec3 lit(vec3 pos,vec3 N,vec3 G,vec3 V,S s){
@@ -394,7 +375,7 @@ const frame=(i,vw,vh,wide)=>{const P=PIC[i],tx=wide?vw*(i?.70:.68):vw*.5,ty=vh*(
  const s=wide?Math.max(vw/P.w,vh/P.h,tx/P.man,(vw-tx)/(P.w-P.man)):Math.max(vh/(i?2700:P.h),vw/(i?1500:1550));
  const x=cl(tx-P.man*s,vw-P.w*s,0),y=cl(ty-P.b[1]*s,vh-P.h*s,0);return{s,x:x+P.b[0]*s,y:y+P.b[1]*s,r:P.b[2]*s}};
 let q=1,W=0,H=0;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2)*q,w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl&&gl.viewport(0,0,w,h)}};
+const size=()=>{const d=CARD?2:Math.min(devicePixelRatio||1,2)*q,w=Math.round(sw()*d),h=Math.round(sh()*d);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl&&gl.viewport(0,0,w,h)}};
 const mul=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return r};
 const rx=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]},ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]},rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
 // sound, made on the spot: a ball on wood in an empty gym
@@ -417,13 +398,23 @@ let th=qs.has('h')?+qs.get('h'):-1;
 const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
 // 0..1 is the ride up to the broken glass, 1..END is his dad
 // LAST: the name on the ball. tw = seconds since they threw it
-const END=1640/1190,LAST=2080/1190,HOLD=120/1190,POP=.82,inp=$('nm');let dq=0,nq=0,tw=-1,name='',NB=null,y0=0;
-const nx=document.createElement('canvas').getContext('2d');nx.canvas.width=1024;nx.canvas.height=512;let NT=null,inkKey=null;
-const ink=()=>{if(!ok)return;const caret=!name&&nq>.5&&tw<0&&(calm||time%1.06<.6),key=name+'|'+caret+document.fonts.check('80px "Permanent Marker"');if(key===inkKey)return;inkKey=key;
- nx.fillStyle='#000';nx.fillRect(0,0,1024,512);nx.fillStyle='#fff';nx.textAlign='center';nx.textBaseline='alphabetic';
- if(name){const F='"Permanent Marker","Marker Felt",cursive';nx.font='200px '+F;let b=nx.measureText(name),z=Math.min(330,200*880/(b.actualBoundingBoxLeft+b.actualBoundingBoxRight),200*400/(b.actualBoundingBoxAscent+b.actualBoundingBoxDescent));nx.font=z+'px '+F;b=nx.measureText(name);
-  nx.fillText(name,512+(b.actualBoundingBoxLeft-b.actualBoundingBoxRight)/2,256+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2)}
- else if(caret)nx.fillRect(503,130,18,252);
+const END=1640/1190,LAST=2080/1190,HOLD=120/1190,POP=.82;let dq=0,nq=0,tw=-1,name='',NB=null,y0=0,wk=0,sp=9,CARD=null;
+// A = the answers. ON BALL = what the marker has written so far
+let A={},ball={big:'',top:'',low:''},step='name',kind='athlete';
+const PATH={athlete:['name','sport','level','goal','hard','week','who','reach'],school:['org','size','plan','note','reach']};
+const sw=()=>CARD?CARD.w:stage.clientWidth,sh=()=>CARD?CARD.h:stage.clientHeight;
+const nx=document.createElement('canvas').getContext('2d');nx.canvas.width=1024;nx.canvas.height=664;let NT=null,inkKey=null;
+const ink=()=>{if(!ok)return;const caret=!ball.big&&nq>.5&&tw<0&&(calm||time%1.06<.6),key=JSON.stringify(ball)+caret+document.fonts.check('80px "Permanent Marker"');if(key===inkKey)return;inkKey=key;
+ nx.fillStyle='#000';nx.fillRect(0,0,1024,664);nx.fillStyle='#fff';nx.textAlign='center';nx.textBaseline='alphabetic';const F='"Permanent Marker","Marker Felt",cursive';
+ // write a line as big as fits in w by h, centered on y
+ const put=(t,y,w,h,max)=>{nx.font='200px '+F;let b=nx.measureText(t);const z=Math.min(max,200*w/(b.actualBoundingBoxLeft+b.actualBoundingBoxRight),200*h/(b.actualBoundingBoxAscent+b.actualBoundingBoxDescent));nx.font=z+'px '+F;b=nx.measureText(t);nx.fillText(t,512+(b.actualBoundingBoxLeft-b.actualBoundingBoxRight)/2,y+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2)};
+ const x=ball.top||ball.low,w=ball.big.split(' '),two=w.length>1&&ball.big.length>10;
+ if(two){let k=1,best=99;for(let i=1;i<w.length;i++){const d=Math.max(w.slice(0,i).join(' ').length,w.slice(i).join(' ').length);if(d<best){best=d;k=i}}const h=x?120:170;put(w.slice(0,k).join(' '),332-h*.6,820,h,x?170:230);put(w.slice(k).join(' '),332+h*.6,820,h,x?170:230)}
+ else if(ball.big)put(ball.big,332,x?820:880,x?210:400,x?250:330);
+ if(ball.top)put(ball.top,two?118:140,600,58,74);
+ if(ball.low){const q=ball.low.split(' ');let k=q.length;if(ball.low.length>15&&q.length>1){let best=99;for(let i=1;i<q.length;i++){const d=Math.max(q.slice(0,i).join(' ').length,q.slice(i).join(' ').length);if(d<best){best=d;k=i}}}
+  if(k<q.length){put(q.slice(0,k).join(' '),508,660,58,70);put(q.slice(k).join(' '),584,600,58,70)}else put(ball.low,530,660,66,84)}
+ if(caret)nx.fillRect(503,206,18,252);
  gl.activeTexture(gl.TEXTURE1);if(!NT){NT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,NT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,nx.canvas);gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0)};
 // turn smoothly from one way of lying to another
@@ -432,8 +423,9 @@ const turn=(A,B,t)=>{const D=mul(B,tr(A)),c=cl((D[0]+D[4]+D[8]-1)/2,-1,1),w=Math
  const x=(D[7]-D[5])/q,y=(D[2]-D[6])/q,z=(D[3]-D[1])/q,a=w*t,C=Math.cos(a),s=Math.sin(a),k=1-C;return mul([C+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,C+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,C+z*z*k],A)};
 const R2=Math.SQRT1_2,FACE=[0,0,-1,-R2,R2,0,R2,R2,0];
 // where the ball sits while they write: the free space under the box, above the keyboard if one is up
-const spot=(vw,vh,wide)=>{const v=window.visualViewport,vb=v?Math.min(vh,v.offsetTop+v.height):vh,kb=vb<vh*.78&&document.activeElement===inp;stage.classList.toggle('kb',kb&&!wide);
- if(wide)return{S:Math.min(vw*.19,vh*.35),X:vw*.75,Y:vh*.5};const f=$('gf'),top=$('g').offsetTop+f.offsetTop+f.offsetHeight+(kb?8:30),a=vb-top-(kb?10:84);return{S:Math.min(vw*.40,a*.48),X:vw/2,Y:top+a*(kb?.5:.52)}};
+const typing=()=>{const e=document.activeElement;return!!e&&e.tagName==='INPUT'&&e.type!=='checkbox'&&$('g').contains(e)};
+const spot=(vw,vh,wide)=>{if(CARD)return{S:vw*.37,X:vw/2,Y:vh*.40};const v=window.visualViewport,vb=v?Math.min(vh,v.offsetTop+v.height):vh,kb=vb<vh*.78&&typing();stage.classList.toggle('kb',kb&&!wide);
+ if(wide)return{S:Math.min(vw*.19,vh*.35),X:vw*.75,Y:vh*.5};const g=$('g'),low=stage.classList.contains('low');if(low&&NB)return NB;const top=g.offsetTop+g.offsetHeight+(kb?8:24),a=vb-top-(kb?10:76);return{S:Math.max(22,Math.min(vw*.40,a*.48)),X:vw/2,Y:top+a*(kb?.5:.52)}};
 // dust off the glove
 const DUST=[...Array(46)].map((_,i)=>{const f=k=>{const x=Math.sin(i*78.233+k*12.9898)*43758.5453;return x-Math.floor(x)};return{a:f(1)*6.283,v:.25+f(2),s:.35+f(3),l:.5+.5*f(4),g:f(5)}});let dustOn=false;
 function puff(t,x,y,u,vw,vh){if(t<0||t>1.3){if(dustOn){bx.clearRect(0,0,bc.width,bc.height);dustOn=false}return}
@@ -446,7 +438,9 @@ const pop=()=>{thud(.9);if(!ac||ac.state!=='running')return;const t=ac.currentTi
  for(const[hz,Qf,g,l]of[[1150,1.1,1.3,.055],[2600,.8,.55,.03],[420,1.4,1,.10]]){const n=ac.createBufferSource(),a=ac.createGain(),f=ac.createBiquadFilter();n.buffer=noise;f.type='bandpass';f.frequency.value=hz;f.Q.value=Qf;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+l);n.connect(f).connect(a).connect(out);n.start(t);n.stop(t+l)}};
 const scratch=()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,n=ac.createBufferSource(),a=ac.createGain(),f=ac.createBiquadFilter();n.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(2300,t);f.frequency.linearRampToValueAtTime(3600,t+.08);f.Q.value=3;a.gain.setValueAtTime(.001,t);a.gain.linearRampToValueAtTime(.22,t+.02);a.gain.exponentialRampToValueAtTime(.001,t+.10);n.connect(f).connect(a).connect(ac.destination);n.start(t,Math.random()*.8);n.stop(t+.11)};
 const WORDS=(()=>{const h=$('f').querySelector('h2'),t=h.textContent;h.setAttribute('aria-label',t);h.textContent='';return t.split(' ').map((w,i)=>{if(i)h.append(' ');const e=document.createElement('span');e.setAttribute('aria-hidden','true');e.textContent=w;h.append(e);return e})})();
-const target=()=>LAST*cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
+// once they start answering, small page nudges do not count as scrolling away
+let eng=false;const hold=()=>{eng=true;y0=scrollY};
+const target=()=>{if(eng){if(scrollY>y0-stage.clientHeight*.8)return LAST;eng=false;if(typing())document.activeElement.blur()}return LAST*cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1))};
 const show=(el,v,dy)=>{el.style.opacity=v;el.style.transform=`translateY(${dy}px)`;el.style.visibility=v<.01?'hidden':'visible'};
 // loose glass, thrown at you and falling
 const bc=$('bits'),bx=bc.getContext('2d'),BITS=[...Array(70)].map((_,i)=>{const f=k=>{const x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};return{a:f(1)*6.283,v:.25+1.5*f(2)**2,z:f(3)**3,s:.010+.030*f(4)**2,w:(f(5)-.5)*16,l:f(6),k:[f(7),f(8),f(9)],d:f(10)*.03}});let bitsOn=false;
@@ -457,7 +451,7 @@ function bits(t,I,vw,vh,m){if(t<0||t>1.7){if(bitsOn){bx.clearRect(0,0,bc.width,b
   if(y-s>vh||x<-s||x>vw+s)continue;bx.save();bx.translate(x,y);bx.rotate(r);bx.scale(1,.25+.75*Math.abs(tw));bx.beginPath();bx.moveTo(-s,-s*b.k[0]);bx.lineTo(s*(.3+b.k[1]*.7),-s*.8);bx.lineTo(s*.7,s*b.k[2]);bx.lineTo(-s*.35,s*.9);bx.closePath();
   const sh=Math.max(0,tw)**6;bx.globalAlpha=1-ss(1.2,1.7,t);bx.fillStyle=`rgba(${190+60*sh|0},${212+43*sh|0},${228+27*sh|0},${.16+.74*sh})`;bx.fill();bx.lineWidth=Math.max(.7,s*.05);bx.strokeStyle='rgba(240,248,255,.85)';bx.stroke();bx.restore()}}
 function draw(){
- size();const g=cl(G/.8),p=cl((g-.17)/.56),ka=cl(g/.17),ko=cl((g-.75)/.21),hk=th-FL;const asp=W/H,wide=asp>=1.2,m=Math.min(stage.clientWidth,stage.clientHeight),dd=$('d');
+ size();const g=cl(G/.8),p=cl((g-.17)/.56),ka=cl(g/.17),ko=cl((g-.75)/.21),hk=th-FL;const asp=W/H,wide=asp>=1.2,m=Math.min(sw(),sh()),dd=$('d');
  const lift=ss(.10,.30,p),line=ss(.33,.55,p),skin=ss(.42,.68,p),sew=cl((p-.60)/.17),night=ss(.46,.72,p);
  // bounce: a real arc, not a wave
  const ph=(bt%PER)/PER,arc=4*ph*(1-ph),g0=ss(0,.03,p);
@@ -470,7 +464,7 @@ function draw(){
  let foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6));let camy=mix(1.85,2.55,lift),cy1=y,cx1=0;
  let off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
  // photo in, ball, photo out: one ball, always in the same place
- const vw=stage.clientWidth,vh=stage.clientHeight;let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0,ps,px,py,fly=0,cr=0,I=[0,0],fc=[0,0,1],lt=1,rush=0,gx=0,gy=0,gu=1;
+ const vw=sw(),vh=sh();let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0,ps,px,py,fly=0,cr=0,I=[0,0],fc=[0,0,1],lt=1,rush=0,gx=0,gy=0,gu=1;
  if(ka<1||ko>0){pic=ka<1?0:1;const f=frame(pic,vw,vh,wide),k=ka<1?ss(.60,1,ka):1-ss(.02,.86,ko);
   const cx=off[0],cy=(y-camy)/dist*foc+off[1],r1=foc/Math.sqrt(dist*dist-1)*m/2,X1=vw/2+cx*m/2,Y1=vh/2-cy*m/2;
   S=Math.exp(mix(Math.log(f.r),Math.log(r1),k));const w=Math.abs(r1-f.r)<1?k:mix((S-f.r)/(r1-f.r),k,.35);X=mix(f.x,X1,w);Y=mix(f.y,Y1,w);if(ka<1){S=mix(f.r*(1+.22*ss(0,.6,ka)),r1,k);X=mix(f.x,X1,k);Y=mix(f.y,Y1,k)}
@@ -494,48 +488,66 @@ function draw(){
   if(nq>0||tw>=0){const S0=foc/Math.sqrt(dist*dist-1)*m/2,X0=vw/2+off[0]*m/2,Y0=vh/2-((1-camy)/dist*foc+off[1])*m/2,n=spot(vw,vh,wide),k=ss(.12,.70,nq);
    if(!NB||still||k<.02)NB=n;else for(const i in n)NB[i]+=(n[i]-NB[i])*.2;
    S=Math.exp(mix(Math.log(S0),Math.log(Math.max(NB.S,20)),k));X=mix(X0,NB.X,k);Y=mix(Y0,NB.Y,k);
-   dist=Math.sqrt((foc*m/2/S)**2+1);M=turn(M,mul(rx(-Math.atan(1.35/dist)),mul(ry(calm?0:Math.sin(time*.8)*.09),mul(rz(.08),FACE))),ss(.06,.62,nq));
-   if(tw>=0){const h=tw-POP,sc=Math.max(vh/(wide?1450:1600),wide?0:vw/900)*(1+(calm||h<0?0:.07*Math.exp(-h*7))),fx=vw*(wide?.70:.5),fy=vh*(wide?.33:.465);
+   dist=Math.sqrt((foc*m/2/S)**2+1);M=turn(M,mul(rx(-Math.atan(1.35/dist)),mul(ry(calm?0:Math.sin(time*.8)*.09),mul(rz(.08),FACE))),ss(.06,.62,nq));if(sp<.8&&!calm)M=mul(ry(6.28318*(1-(1-sp/.8)**3)),M);
+   const see=ss(.25,.55,nq);if(tw>=0||wk>.01){const h=tw<0?9:tw-POP,sc=Math.max(vh/(wide?1450:1600),wide?0:vw/900)*(1+(calm||h<0?0:.07*Math.exp(-h*7))),fx=vw*(wide?.70:.5),fy=vh*(wide?.33:.24);
     // he is looking down into his glove
-    pic=2;ps=75*sc;px=fx;py=fy;hole=1e5;pa=1;shade=1;inner=calm?ss(0,.3,tw):ss(0,.2,tw);gx=fx-23*sc;gy=fy+297*sc;gu=30*sc;
-    lt=calm?1:h<0?mix(.06,.42,ss(.15,POP,tw)):1+.32*Math.exp(-h*7);
+    pic=tw<0?3:2;ps=75*sc;px=fx;py=fy;hole=1e5;pa=1;shade=1;inner=(tw<0?wk:Math.max(wk,calm?ss(0,.3,tw):ss(0,.2,tw)))*see;gx=fx-23*sc;gy=fy+297*sc;gu=30*sc;
+    lt=calm||tw<0?1:h<0?mix(.06,.42,ss(.15,POP,tw)):1+.32*Math.exp(-h*7);
     if(h<0&&!calm){const u=cl((tw-.14)/(POP-.14));S*=1+.12*ss(0,.14,tw);const S1=S;S=1/mix(1/S1,1/gu,u);const w=(S-gu)/(S1-gu);X=mix(gx,X,w);Y=mix(gy,Y,w)-vh*.09*Math.sin(Math.PI*u);fly=1;M=mul(rx(-u*25.13),M)}
     dist=Math.sqrt((foc*m/2/S)**2+1)}
    off=[(X-vw/2)*2/m,(vh/2-Y)*2/m-(1-camy)/dist*foc]}}
  if(ok){const g=gl,dp=W/vw,tx=pic>=0&&TEX[pic];
   if(tx){const P=PIC[pic],sc=ps/P.b[2]*dp;g.bindTexture(g.TEXTURE_2D,tx);g.uniform4f(U.PV,px*dp,H-py*dp,1/(P.w*sc),1/(P.h*sc));g.uniform4f(U.PU,P.b[0]/P.w,P.b[1]/P.h,hole*dp,pa);g.uniform2f(U.PM,pic,shade);g.uniform2f(U.IN,inner,Math.max(0,hole-S)*.30*dp)}
   else g.uniform4f(U.PU,0,0,0,0);ink();g.uniform1i(U.NM,1);g.uniform1f(U.NA,NT&&quiet?ss(.3,.6,nq):0);const br=!quiet&&th>=0&&(calm||hk>=0);g.uniform3f(U.LT,lt,rush,1-ss(.04,.22,dq));g.uniform2f(U.QT,quiet?1:0,ss(.25,.44,dq));g.uniform3f(U.FC,fc[0]*dp,H-fc[1]*dp,fc[2]*dp);g.uniform3f(U.BL,X*dp||0,H-Y*dp||0,fly?S*dp:0);g.uniform4f(U.CR,I[0]*dp,H-I[1]*dp,m*dp,!br?0:calm?9:.22+hk*13);g.uniform3f(U.CG,cr/m,br&&!calm?.30*Math.exp(-hk/.05):0,dp);
-  cv.style.transform=br&&!calm&&hk<.6?`translate(${Math.sin(hk*95)*m*.028*Math.exp(-hk*8)}px,${Math.cos(hk*83)*m*.034*Math.exp(-hk*8)}px) scale(${1+.09*Math.exp(-hk*7)})`:tw>=POP&&tw<POP+.5&&!calm?`translate(${Math.sin((tw-POP)*90)*m*.012*Math.exp(-(tw-POP)*10)}px,${Math.cos((tw-POP)*80)*m*.020*Math.exp(-(tw-POP)*10)}px) scale(${1+.03*Math.exp(-(tw-POP)*8)})`:'';g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
+  cv.style.transform=br&&!calm&&hk<.6?`translate(${Math.sin(hk*95)*m*.028*Math.exp(-hk*8)}px,${Math.cos(hk*83)*m*.034*Math.exp(-hk*8)}px) scale(${1+.09*Math.exp(-hk*7)})`:tw>=POP&&tw<POP+.5&&!calm?`translate(${Math.sin((tw-POP)*90)*m*.012*Math.exp(-(tw-POP)*10)}px,${Math.cos((tw-POP)*80)*m*.020*Math.exp(-(tw-POP)*10)}px) scale(${1+.03*Math.exp(-(tw-POP)*8)})`:'';g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(sh()-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
   g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,cx1,cy1,0);
   g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
  show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
  const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0);
- const fo=ss(.40,.48,dq)*(1-ss(.02,.18,nq));$('f').style.opacity=1-ss(.02,.18,nq);const gn=ss(.40,.62,nq)*(tw<0?1:1-ss(0,.12,tw));show($('g'),gn,24*(1-ss(.40,.62,nq)));const hn=tw<0?0:ss(POP+.12,POP+.40,tw);show($('h'),hn,18*(1-hn));$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm&&!quiet?hk:-1,I||[0,0],vw,vh,m);puff(tw>=0&&!calm?tw-POP:-1,gx,gy,gu*2,vw,vh);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
- $('cue').style.opacity=G<.02?1:0;
+ const fo=ss(.40,.48,dq)*(1-ss(.02,.18,nq));$('f').style.opacity=1-ss(.02,.18,nq);const see2=ss(.25,.55,nq),gn=ss(.40,.62,nq)*(tw<0?1:1-ss(0,.12,tw));show($('g'),gn,24*(1-ss(.40,.62,nq)));const hn=tw<0?0:ss(POP+.12,POP+.40,tw)*see2;show($('h'),hn,18*(1-hn));$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm&&!quiet?hk:-1,I||[0,0],vw,vh,m);puff(tw>=0&&!calm?tw-POP:-1,gx,gy,gu*2,vw,vh);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ if(!wide&&!CARD&&stage.classList.contains('low'))stage.style.setProperty('--gy',$(tw<0?'g':'h').offsetTop+'px');$('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
  const dt=Math.min((now-last)/1000||0,.05);
  if(last){const ms=now-last;slow=slow*.92+(ms>24&&ms<200?1:0)*.08;if(slow>.6&&q>.5&&++seen>30){q=Math.max(.5,q-.15);slow=0;seen=0}}
  last=now;time+=dt;if(th<0){if(G>.89)th=0}else{const w=th;th+=dt;if(w<FL&&th>=FL)smash();if(!calm)ON.forEach((o,i)=>{if(w<FL+o&&th>=FL+o)thud(.75+i*.25)});if(G<.85)th=-1}
  const p=cl((G/.8-.17)/.56);if(p>0)bt+=dt;else bt=PER/2;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
- const typing=document.activeElement===inp;if(typing&&Math.abs(scrollY-y0)>stage.clientHeight*.6)inp.blur();
- if(!typing)G+=(target()-G)*(1-Math.exp(-dt*9));
+ G+=(target()-G)*(1-Math.exp(-dt*9));
  {const w=th>FL+ON[2]+.7||(calm&&th>=0)?cl((G-1)/(END-1)):0;dq+=(w-dq)*(1-Math.exp(-dt*7));if(dq<.0005&&!w)dq=0;const v=dq>.93?cl((G-END-HOLD)/(LAST-END-HOLD)):0;nq+=(v-nq)*(1-Math.exp(-dt*7));if(nq<.0005&&!v)nq=0;
-  if(tw>=0){const o=tw;tw+=dt;if(o<POP&&tw>=POP){pop();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(o<POP+2.6&&tw>=POP+2.6&&!calm&&Math.abs(scrollY-y0)<60)toForm();if(nq<.4)tw=-1}}
+  if(tw>=0){const o=tw;tw+=dt;if(o<POP&&tw>=POP){pop();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(o<POP+1&&tw>=POP+1)card()}
+  const o=sp;sp+=dt;if(o<.3&&sp>=.3)write();wk+=((tw<0&&(step==='week'||step==='plan')?1:0)-wk)*(1-Math.exp(-dt*6))}
  if(ride.getBoundingClientRect().bottom<-40){requestAnimationFrame(loop);return}
  const ph=draw();if(ph<bp&&a<.5&&p>.01&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
-// writing on it, throwing it, and the application
-const clean=()=>inp.value.replace(/\s+/g,' ').trim();
-inp.oninput=()=>{const n=clean();if(n.length>name.length)scratch();name=n};
-inp.onfocus=()=>{y0=scrollY};
+// one question at a time, every answer goes on the ball
+const F=n=>$('g').querySelector(`[data-s=${n}]`),clean=e=>e.value.replace(/\s+/g,' ').trim(),inp=$('nm');
+const write=()=>{ball=kind==='athlete'?{big:A.name||'',top:[A.sport,A.level==='Other'?'':A.level].filter(Boolean).join(', '),low:A.goal||''}:{big:A.org||'',top:A.athletes?A.athletes+' athletes':'',low:A.city||''}};
 document.fonts.load('80px "Permanent Marker"').catch(()=>{});
-const toForm=()=>$('apply').scrollIntoView({behavior:calm?'auto':'smooth'});
-$('gf').addEventListener('submit',e=>{e.preventDefault();name=clean();if(!name){inp.value='';inp.reportValidity();return}if(tw>=0||nq<.4)return;$('hh').textContent=`Got it, ${name}.`;$('fn').value=name;inp.blur();y0=scrollY;tw=0;setTimeout(()=>{if(tw>=0)y0=scrollY},700)});
-$('ap').onclick=()=>{y0=-1e6;toForm();$('ah').focus({preventScroll:true})};
-const ap=$('apply');ap.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ap.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));ap.querySelectorAll('[data-for]').forEach(x=>x.hidden=x.dataset.for!==b.dataset.tab)});
-// preview: this page sends nothing and keeps nothing
-ap.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.msg').textContent='This page is a preview, so nothing was sent.'}));
-if(still){window.seek=(a,b,c,d,e,f=-1,k=0,n=0,t=-1,nm='')=>{th=f;dq=k;nq=n;tw=t;name=nm;$('hh').textContent=`Got it, ${nm}.`;G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const open=(n,quietly)=>{step=n;if(!quietly)hold();$('g').querySelectorAll('.st').forEach(f=>f.hidden=f.dataset.s!==n);stage.classList.toggle('low',n==='week'||n==='plan');$('bk').hidden=n==='name';$('g').querySelectorAll('.n').forEach(e=>e.textContent=A.name||'');
+ if(quietly)return;const f=F(n),i=f.querySelector('input'),h=f.querySelector('h2');if(i&&fine)i.focus({preventScroll:true});else{h.tabIndex=-1;h.focus({preventScroll:true})}};
+const next=()=>{const p=PATH[kind],i=p.indexOf(step);if(i<p.length-1)open(p[i+1]);else toss()};
+const toss=()=>{if(tw>=0||nq<.4)return;document.activeElement&&document.activeElement.blur();write();$('hh').textContent=`Amir’s got your ball, ${kind==='athlete'?A.name:A.org}.`;$('bk').hidden=true;stage.classList.add('low');tw=0};
+const LIVE={name:'big',org:'big',goal:'low'};
+$('g').addEventListener('input',e=>{const k=LIVE[e.target.name];if(!k)return;const v=clean(e.target);if(v.length>ball[k].length)scratch();ball={...ball,[k]:v}});
+for(const e of['focusin','pointerdown'])$('g').addEventListener(e,()=>{if(nq>.4)hold()});
+$('g').querySelectorAll('.st').forEach(f=>{f.addEventListener('submit',e=>{e.preventDefault();if(tw>=0||f.hidden)return;
+  for(const i of f.querySelectorAll('input:not([type=checkbox])')){i.value=clean(i);if(!i.checkValidity()){i.reportValidity();return}A[i.name]=i.value}
+  if(step==='size'){sp=0;scratch()}else write();next()});
+ f.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A[f.dataset.s]=b.dataset.v;if(step!=='who'){sp=0;scratch()}next()})});
+$('coach').onclick=()=>{kind='school';A={};sp=0;open('org')};
+$('bk').onclick=()=>{const p=PATH[kind],i=p.indexOf(step);if(i>0)open(p[i-1]);else{kind='athlete';A={};inp.value='';sp=0;open('name')}};
+$('ov').onclick=()=>{kind='athlete';A={};tw=-1;sp=0;pic1=null;$('g').querySelectorAll('input').forEach(i=>{i.value='';i.checked=false});open('name')};
+// a picture of the finished ball to keep or post
+let pic1=null;
+function card(){if(!ok)return;const k=[nq,tw,wk,sp,NB,dq,time];CARD={w:540,h:675};nq=1;tw=-1;wk=0;sp=9;dq=1;time=0;NB=null;draw();
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.drawImage(cv,0,0,1080,1350);const g=x.createLinearGradient(0,900,0,1350);g.addColorStop(0,'rgba(6,4,3,0)');g.addColorStop(.45,'rgba(6,4,3,.86)');g.addColorStop(1,'#060403');x.fillStyle=g;x.fillRect(0,900,1080,450);
+ x.fillStyle='#fff6ea';x.textAlign='center';x.font='800 132px "Saira Extra Condensed",Impact,sans-serif';x.fillText('Amir’s got my ball.',540,1210);x.font='500 38px Saira,sans-serif';x.fillText('The AG Standard with Amir Garrett',540,1280);
+ CARD=null;[nq,tw,wk,sp,NB,dq,time]=k;draw();c.toBlob(b=>{pic1=b;if(still)window.cardURL=c.toDataURL('image/jpeg',.9)},'image/png')}
+$('sv').onclick=async()=>{if(!pic1)return;const f=new File([pic1],'my-ball.png',{type:'image/png'});
+ if(!fine&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(pic1);a.download='my-ball.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const toss2=()=>{stage.classList.add('low');$('hh').textContent=`Amir’s got your ball, ${A.name||A.org}.`;$('bk').hidden=true};window.mkCard=still?card:null;
+if(still){window.seek=(a,b,c,d,e,f=-1,k=0,n=0,t=-1,ans={},st='name')=>{th=f;dq=k;nq=n;tw=t;A=ans;kind=ans.org?'school':'athlete';write();NB=null;open(st,1);wk=st==='week'||st==='plan'?1:0;if(t>=0)toss2();G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
 }
 </script></body></html>
