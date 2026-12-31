@@ -3,48 +3,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>One ball</title>
-<meta name="claude:search" content="A scroll story on one dark screen. A basketball bounces in a gym, its lines open up and are sewn into the seam of a baseball under stadium lights, and a speed counter reaches 96. Private design preview, also called the ball change.">
+<meta name="claude:search" content="A scroll story on one screen. It opens on a photo of Amir Garrett shooting a basketball in college and ends on him pitching for the Reds. Between them a basketball bounces in a gym, its lines open up and are sewn into the seam of a baseball under stadium lights, and a speed counter reaches 96. Private design preview, also called the ball change.">
 <meta name="theme-color" content="#0b0806">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800&family=Saira:wght@500&display=swap">
 <style>
 *{box-sizing:border-box}
 html{background:#0b0806}
 body{margin:0;background:#0b0806;color:#fff6ea;font:500 18px/1.45 Saira,"Helvetica Neue",sans-serif;color-scheme:dark}
-#ride{height:620vh;position:relative}
+#ride{height:1050vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(7,5,4,.60),rgba(7,5,4,.56) 28%,rgba(7,5,4,0) 44%)}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(7,5,4,.60),rgba(7,5,4,.54) 26%,rgba(7,5,4,0) var(--sh,44%))}
 .say,#cue,#snd{z-index:2}
 .say{position:absolute;left:24px;right:24px;top:max(9svh,64px);opacity:0;will-change:opacity,transform;pointer-events:none;text-shadow:0 1px 18px rgba(8,5,3,.75)}
 .say h1,.say h2{font:800 clamp(46px,13.4vw,60px)/.94 "Saira Extra Condensed",Impact,sans-serif;margin:0;letter-spacing:-.005em;text-wrap:balance}
 .say p{margin:14px 0 0;max-width:30ch;color:#fff6ea;text-wrap:balance}
 #num{font:800 clamp(150px,46vw,210px)/.78 "Saira Extra Condensed",Impact,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;gap:12px}
 #num small{font-size:38px;line-height:1}
+.cr{display:block;font-size:13px;line-height:1.45;color:#fff6ea}.cr a{color:inherit;pointer-events:auto}
+#a2 img{display:block;height:min(212px,23.5svh);width:auto;margin:22px 0 0 2px;border:7px solid #f7f1e6;border-bottom-width:20px;transform:rotate(-3deg);box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#a .cr{margin-top:14px;max-width:34ch}
+#ce{position:absolute;z-index:2;left:24px;right:150px;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}
 #cue{position:absolute;left:24px;bottom:max(22px,env(safe-area-inset-bottom));font-size:16px;transition:opacity .4s;background:rgba(11,8,6,.86);padding:9px 16px;border-radius:20px}
 #snd{position:absolute;right:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}
 #snd:hover{background:#fff6ea;color:#0b0806}
 #snd:focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}
-@media(min-width:700px) and (max-aspect-ratio:6/5){.say h1,.say h2{font-size:84px;max-width:11em}.say p{font-size:23px}}
+@media(max-aspect-ratio:6/5){#a{top:auto;bottom:92px}}
+@media(min-width:700px) and (max-aspect-ratio:6/5){.say h1,.say h2{font-size:84px;max-width:11em}#a2 img{height:250px}.say p{font-size:23px}}
 @media(min-aspect-ratio:6/5){
+ #a2 img{height:min(300px,34svh);margin-top:clamp(14px,3.4svh,34px)}
  #stage::before{background:linear-gradient(90deg,rgba(7,5,4,.42),rgba(7,5,4,0) 52%)}
  .say{left:max(6vw,calc(50vw - 640px));right:auto;width:42vw;max-width:600px;top:50%;translate:0 -54%}
  .say h1,.say h2{font-size:clamp(38px,min(7.4vw,13svh),112px)}
  .say p{font-size:clamp(16px,1.5vw,21px);margin-top:clamp(8px,2.4svh,22px)}
  #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
+ #ce{left:max(6vw,calc(50vw - 640px));right:auto;max-width:46ch;bottom:30px}
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
 </style></head><body>
 <main id="ride"><div id="stage">
-<canvas id="c" role="img" aria-label="A basketball bouncing in a dark gym turns into a baseball under stadium lights"></canvas>
-<div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><p>His high school didn’t even have a baseball team.</p></div>
+<canvas id="c" role="img" aria-label="Amir Garrett shoots a basketball for St. John’s. The ball turns into a baseball and lands in his hand as he pitches for the Reds."></canvas>
+<div class="say" id="a"><h1>Amir Garrett was a basketball player.</h1><small class="cr">St. John’s, January 2013. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_for_the_St._John%27s_Red_Storm.jpg">Marianne O’Leary</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and darkened</small></div>
+<div class="say" id="a2"><h2>He didn’t play high school baseball.</h2><img src="camp.jpg" width="350" height="320" alt="Amir Garrett as a teenager in a gym, wearing an All-American Camp basketball jersey"></div>
 <div class="say" id="b"><h2>Then his dad talked him into a baseball workout.</h2></div>
-<div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>He hadn’t played in high school. The Reds drafted him that June.</p></div>
+<div class="say" id="d"><div id="num"><span id="mph">96</span><small>mph</small></div><p>The Reds drafted him that June.</p></div>
+<div class="say" id="e"><h2>Eight seasons in the big leagues.</h2></div>
+<small class="cr" id="ce">Pitching for the Reds, June 2021. Photo: <a href="https://commons.wikimedia.org/wiki/File:Amir_Garrett_6.19.21.jpg">Ryan Casey Aguinaldo</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and darkened</small>
 <div id="cue">Scroll slowly</div>
 <button id="snd" type="button" aria-pressed="false">Sound on</button>
 </div></main>
 <script id="fs" type="x-shader">#version 300 es
 precision highp float;
 out vec4 o;
+uniform sampler2D PH;uniform vec4 PV,PU;uniform vec2 PM,IN;
 uniform vec2 R,OFF; uniform float T,LY,LINE,SKIN,SEW,NIGHT,DIST,FOC,PX,CAMY,BLUR;
 uniform vec3 C; uniform mat3 Q; uniform vec4 SC;
 const float E=.115,K=-.28;
@@ -223,9 +234,23 @@ void main(){
  col*=1.-.34*smoothstep(.35,1.,length(bg*vec2(.8,.85)));
  col*=1.18;col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
  col=pow(clamp(col,0.,1.),vec3(1./2.2));
+ // the real photograph, held so its ball sits exactly on ours
+ if(PU.w>0.){vec2 fr=gl_FragCoord.xy-PV.xy;vec2 tuv=PU.xy+vec2(fr.x,-fr.y)*PV.zw;
+  vec3 ph=texture(PH,tuv).rgb;float l=dot(ph,vec3(.3,.59,.11));
+  vec2 s01=gl_FragCoord.xy/R;float tall=step(R.x/R.y,1.2);
+  ph=mix(vec3(l),ph,PM.x<.5?.86:.94);ph=ph*ph*(3.-2.*ph)*.55+ph*.45;
+  float man=length((tuv-(PM.x<.5?vec2(.515,.36):vec2(.455,.37)))*(PM.x<.5?vec2(1.5,.9):vec2(1.35,.8)));
+  ph*=mix(1.,PM.x<.5?.30:.34,smoothstep(.13,.62,man));
+  float d0=PM.x<.5?mix(1.-.80*smoothstep(.56,.08,s01.x),1.-.92*smoothstep(.46,.24,s01.y),tall)
+                 :mix(1.-.78*smoothstep(.56,.08,s01.x),1.-.55*smoothstep(.66,.84,s01.y)-.30*smoothstep(.22,.0,s01.y),tall);
+  ph*=mix(1.,max(d0,.05),PM.y);
+  vec2 ed=smoothstep(vec2(0),vec2(.02),tuv)*smoothstep(vec2(0),vec2(.02),1.-tuv);
+  float a=smoothstep(PU.z*.985,PU.z*1.005+IN.y+1.5,length(fr))*PU.w;if(PU.z<.5)a=PU.w;a=max(a,IN.x);
+  col=mix(col,ph*ed.x*ed.y,a);}
  col+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.022;
  o=vec4(col,1.);}
 </script>
+<script src="photos.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('c'),ride=$('ride'),stage=$('stage');
@@ -247,8 +272,16 @@ if(ok){
  const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(h));ok=false}return h};
  const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
  gl.attachShader(P,mk(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(P);gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());
- for(const n of['LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
+ for(const n of['IN','PH','PV','PU','PM','LY','R','OFF','T','LINE','SKIN','SEW','NIGHT','DIST','FOC','PX','CAMY','BLUR','C','Q','SC'])U[n]=gl.getUniformLocation(P,n);
 }
+const TEX=[null,null];
+if(ok)PHOTOS.forEach((src,i)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TEX[i]=t;if(still)draw()};im.src=src});
+// size of each photo, where the ball is in it (x, y, radius) and where he stands
+const PIC=[{w:4320,h:3240,b:[2401,980,160],man:2225},{w:4555,h:3712,b:[2503,808,57],man:2060}];
+const frame=(i,vw,vh,wide)=>{const P=PIC[i],tx=wide?vw*(i?.70:.68):vw*.5,ty=vh*(wide?(i?.26:.27):(i?.49:.27));
+ const s=wide?Math.max(vw/P.w,vh/P.h,tx/P.man,(vw-tx)/(P.w-P.man)):Math.max(vh/(i?2700:P.h),vw/(i?1500:1550));
+ const x=cl(tx-P.man*s,vw-P.w*s,0),y=cl(ty-P.b[1]*s,vh-P.h*s,0);return{s,x:x+P.b[0]*s,y:y+P.b[1]*s,r:P.b[2]*s}};
 let q=1,W=0,H=0;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2)*q,w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(w!==W||h!==H){cv.width=W=w;cv.height=H=h;gl&&gl.viewport(0,0,w,h)}};
 const mul=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return r};
@@ -263,36 +296,48 @@ $('snd').onclick=async()=>{try{if(!ac){ac=new AudioContext();const n=ac.sampleRa
   const cvl=ac.createConvolver();cvl.buffer=ir;wet=ac.createGain();wet.gain.value=.32;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;wet.connect(lp).connect(cvl).connect(ac.destination);await ac.resume()}
   else await(ac.state==='running'?ac.suspend():ac.resume())}catch(e){}
  const on=ac&&ac.state==='running';$('snd').textContent=on?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',!!on)};
-let p=still?+qs.get('p'):0,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
+const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
 const target=()=>cl((scrollY-ride.offsetTop)/(ride.offsetHeight-stage.clientHeight||1));
 const show=(el,v,dy)=>{el.style.opacity=v;el.style.transform=`translateY(${dy}px)`;el.style.visibility=v<.01?'hidden':'visible'};
 function draw(){
- size();const asp=W/H,wide=asp>=1.2,m=Math.min(stage.clientWidth,stage.clientHeight),dd=$('d');
+ size();const p=cl((G-.17)/.56),ka=cl(G/.17),ko=cl((G-.75)/.21);const asp=W/H,wide=asp>=1.2,m=Math.min(stage.clientWidth,stage.clientHeight),dd=$('d');
  const lift=ss(.10,.30,p),line=ss(.33,.55,p),skin=ss(.42,.68,p),sew=cl((p-.60)/.17),night=ss(.46,.72,p);
  // bounce: a real arc, not a wave
- const per=1.02,ph=(time%per)/per,arc=4*ph*(1-ph);
- const y=mix(1+(calm?0:arc*1.35),2.55+(calm?0:Math.sin(time*.9)*.05),lift);
+ const ph=(bt%PER)/PER,arc=4*ph*(1-ph),g0=ss(0,.03,p);
+ const y=mix(1+(calm?0:mix(1,arc,g0)*1.35),2.55+(calm?0:Math.sin(time*.9)*.05),lift);
  const idle=roll,home=Math.round(idle/6.28318)*6.28318;
  let ax=mix(idle,home,lift),ay=mix(.35,0,lift),az=mix(.25,.62,lift);
  ay+=ss(.36,.80,p)*(6.28318+.55);ax+=ss(.55,.80,p)*.42;az+=ss(.5,.8,p)*-.5;ax-=spin;
  const M=mul(rx(ax),mul(ry(ay),rz(az)));
- const dist=mix(wide?9.6:9.2,wide?7.4:7.6,ss(.08,.42,p))*mix(1,.82,ss(.79,.93,p));
+ let dist=mix(wide?9.6:9.2,wide?7.4:7.6,ss(.08,.42,p))*mix(1,.82,ss(.79,.93,p));
  const foc=wide?3.15:Math.min(4.1,4.1*Math.pow(.46/asp,.6)),camy=mix(1.85,2.55,lift);
- const off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
- if(ok){const g=gl;g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
+ let off=wide?[.52*asp,mix(-.10,0,lift)]:[0,mix(-.78,-.52,lift)*Math.max(.46/asp,.6)];
+ // photo in, ball, photo out: one ball, always in the same place
+ const vw=stage.clientWidth,vh=stage.clientHeight;let pic=-1,inner=0,hole=0,pa=0,S,X,Y,shade=0;
+ if(ka<1||ko>0){pic=ka<1?0:1;const f=frame(pic,vw,vh,wide),k=ka<1?ss(.60,1,ka):1-ss(.02,.86,ko);
+  const cx=off[0],cy=(y-camy)/dist*foc+off[1],r1=foc/Math.sqrt(dist*dist-1)*m/2,X1=vw/2+cx*m/2,Y1=vh/2-cy*m/2;
+  S=Math.exp(mix(Math.log(f.r),Math.log(r1),k));const w=Math.abs(r1-f.r)<1?k:mix((S-f.r)/(r1-f.r),k,.35);X=mix(f.x,X1,w);Y=mix(f.y,Y1,w);if(ka<1){S=mix(f.r*(1+.22*ss(0,.6,ka)),r1,k);X=mix(f.x,X1,k);Y=mix(f.y,Y1,k)}
+  dist=Math.sqrt((foc*m/2/S)**2+1);off=[(X-vw/2)*2/m,(vh/2-Y)*2/m-(y-camy)/dist*foc];
+  const far=Math.hypot(Math.max(X,vw-X),Math.max(Y,vh-Y))*1.15;
+  if(pic===0){hole=ka<.30?0:S*ss(.30,.44,ka);if(ka>.46)hole=mix(S,far,ss(.46,.84,ka)**1.6);pa=1;shade=1-ss(.30,.60,ka)}
+  else{hole=S;inner=ss(.72,.90,ko);pa=ss(0,.30,ko);shade=ss(.45,.85,ko)}
+ }
+ if(ok){const g=gl,dp=W/vw,tx=pic>=0&&TEX[pic];
+  if(tx){const P=PIC[pic],sc=S/P.b[2]*dp;g.bindTexture(g.TEXTURE_2D,tx);g.uniform4f(U.PV,X*dp,H-Y*dp,1/(P.w*sc),1/(P.h*sc));g.uniform4f(U.PU,P.b[0]/P.w,P.b[1]/P.h,hole*dp,pa);g.uniform2f(U.PM,pic,shade);g.uniform2f(U.IN,inner,Math.max(0,hole-S)*.30*dp)}
+  else g.uniform4f(U.PU,0,0,0,0);g.uniform2f(U.R,W,H);g.uniform1f(U.LY,(stage.clientHeight-2*(dd.offsetTop+dd.offsetHeight+14))/m-.17);g.uniform2f(U.OFF,...off);g.uniform1f(U.T,time);g.uniform1f(U.LINE,line);g.uniform1f(U.SKIN,skin);g.uniform1f(U.SEW,sew);g.uniform1f(U.NIGHT,night);
   g.uniform1f(U.DIST,dist);g.uniform1f(U.FOC,foc);g.uniform1f(U.CAMY,camy);g.uniform1f(U.BLUR,ss(.79,.86,p)*(1-ss(.92,1,p)));g.uniform1f(U.PX,dist/foc/(Math.min(W,H)*.5));g.uniform3f(U.C,0,y,0);
   g.uniformMatrix3fv(U.Q,true,M);g.uniform4f(U.SC,...SC);g.drawArrays(g.TRIANGLES,0,3)}
- show($('a'),1-ss(.12,.20,p),-26*ss(.12,.20,p));
+ show($('a'),1-ss(.30,.48,ka),-26*ss(.30,.48,ka));const a2=ss(.88,1,ka)*(1-ss(.14,.21,p));show($('a2'),a2,24*(1-ss(.88,1,ka))-24*ss(.14,.21,p));
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
- const d=ss(.80,.86,p);show($('d'),d,24*(1-d));$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
- $('cue').style.opacity=p<.05?1:0;
+ const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko);show($('e'),en,24*(1-en));$('ce').style.opacity=en;$('ce').style.visibility=en<.01?'hidden':'visible';$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
+ $('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
  const dt=Math.min((now-last)/1000||0,.05);
  if(last){const ms=now-last;slow=slow*.92+(ms>24&&ms<200?1:0)*.08;if(slow>.6&&q>.5&&++seen>30){q=Math.max(.5,q-.15);slow=0;seen=0}}
- last=now;time+=dt;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
- p+=(target()-p)*(1-Math.exp(-dt*9));
- const ph=draw();if(ph<bp&&a<.5&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
-if(still){window.seek=(a,b,c,d)=>{p=a;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
+ last=now;time+=dt;const p=cl((G-.17)/.56);if(p>0)bt+=dt;else bt=PER/2;const a=ss(.10,.30,p);roll-=dt*1.5*(1-a)*(calm?0:1);spin+=dt*7*ss(.80,.90,p)*(calm?0:1);
+ G+=(target()-G)*(1-Math.exp(-dt*9));
+ const ph=draw();if(ph<bp&&a<.5&&p>.01&&!calm)thud(1-a*1.8);bp=ph;requestAnimationFrame(loop)}
+if(still){window.seek=(a,b,c,d,e)=>{G=a;bt=e;time=b;roll=c;spin=d;draw()};time=+(qs.get('t')||.4);roll=-.6;draw();new ResizeObserver(draw).observe(stage);setTimeout(draw,900)}else requestAnimationFrame(loop);
 }
 </script></body></html>
