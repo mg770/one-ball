@@ -401,7 +401,7 @@ let th=qs.has('h')?+qs.get('h'):-1;
 const PER=1.02;let G=still?+qs.get('p'):0,bt=PER/2,last=0,time=0,roll=0,spin=0,bp=0,slow=0,seen=0;
 // 0..1 is the ride up to the broken glass, 1..END is his dad
 // LAST: the name on the ball. tw = seconds since they threw it
-const END=1640/1190,LAST=2080/1190,HOLD=120/1190,POP=.82;let dq=0,nq=0,tw=-1,name='',NB=null,y0=0,wk=0,sp=9,CARD=null;
+const END=1640/1190,LAST=2080/1190,HOLD=120/1190,POP=.82;let dq=0,nq=0,tw=-1,name='',NB=null,y0=0,wk=0,sp=9,CARD=null,kbT=-9;
 // A = the answers. ON BALL = what the marker has written so far
 let A={},ball={big:'',top:'',low:''},step='name',kind='athlete';
 const PATH={athlete:['name','sport','level','goal','hard','week','who','reach'],school:['org','size','plan','note','reach']};
@@ -427,7 +427,7 @@ const turn=(A,B,t)=>{const D=mul(B,tr(A)),c=cl((D[0]+D[4]+D[8]-1)/2,-1,1),w=Math
 const R2=Math.SQRT1_2,FACE=[0,0,-1,-R2,R2,0,R2,R2,0];
 // where the ball sits while they write: the free space under the box, above the keyboard if one is up
 const typing=()=>{const e=document.activeElement;return!!e&&e.tagName==='INPUT'&&e.type!=='checkbox'&&$('g').contains(e)};
-const spot=(vw,vh,wide)=>{if(CARD)return{S:vw*.37,X:vw/2,Y:vh*.40};const v=window.visualViewport,vb=v?Math.min(vh,v.offsetTop+v.height):vh,kb=vb<vh*.78&&typing();stage.classList.toggle('kb',kb&&!wide);
+const spot=(vw,vh,wide)=>{if(CARD)return{S:vw*.37,X:vw/2,Y:vh*.40};const v=window.visualViewport,vb=v?Math.min(vh,v.offsetTop+v.height):vh,up=vb<vh*.78&&typing();if(up)kbT=time;const kb=up||time-kbT<.35;stage.classList.toggle('kb',kb&&!wide);
  if(wide)return{S:Math.min(vw*.19,vh*.35),X:vw*.75,Y:vh*.5};const g=$('g'),low=stage.classList.contains('low');if(low&&NB)return NB;const top=g.offsetTop+g.offsetHeight+(kb?8:24),a=vb-top-(kb?10:76);return{S:Math.max(22,Math.min(vw*.40,a*.48)),X:vw/2,Y:top+a*(kb?.5:.52)}};
 // dust off the glove
 const DUST=[...Array(46)].map((_,i)=>{const f=k=>{const x=Math.sin(i*78.233+k*12.9898)*43758.5453;return x-Math.floor(x)};return{a:f(1)*6.283,v:.25+f(2),s:.35+f(3),l:.5+.5*f(4),g:f(5)}});let dustOn=false;
@@ -532,6 +532,8 @@ const open=(n,quietly)=>{step=n;if(!quietly)hold();$('g').querySelectorAll('.st'
 const next=()=>{const p=PATH[kind],i=p.indexOf(step);if(i<p.length-1)open(p[i+1]);else toss()};
 const toss=()=>{if(tw>=0||nq<.4)return;document.activeElement&&document.activeElement.blur();write();$('hh').textContent=`Amir’s got your ball, ${kind==='athlete'?A.name:A.org}.`;$('bk').hidden=true;stage.classList.add('low');tw=0};
 const LIVE={name:'big',org:'big',goal:'low'};
+// a tap on a button must not close the keyboard first: the page would slide and the tap would miss
+$('g').addEventListener('mousedown',e=>{if(typing()&&e.target.closest('button,.ck'))e.preventDefault()});
 $('g').addEventListener('input',e=>{const k=LIVE[e.target.name];if(!k)return;const v=clean(e.target);if(v.length>ball[k].length)scratch();ball={...ball,[k]:v}});
 for(const e of['focusin','pointerdown'])$('g').addEventListener(e,()=>{if(nq>.4)hold()});
 $('g').querySelectorAll('.st').forEach(f=>{f.addEventListener('submit',e=>{e.preventDefault();if(tw>=0||f.hidden)return;
