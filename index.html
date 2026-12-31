@@ -33,13 +33,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .st ul{list-style:none;margin:14px 0 0;padding:0}.st li{padding:9px 0;border-top:1px solid #6d5744}.st li:last-child{border-bottom:1px solid #6d5744}
 .say .pr{display:flex;align-items:center;gap:12px;margin:14px 0 16px;max-width:none}.pr b{font:800 54px/1 "Saira Extra Condensed",Impact,sans-serif}.pr span{line-height:1.3}
 .low{--low:1}.st[data-s=week] .go,.st[data-s=plan] .go{width:100%}
+#jump{position:absolute;z-index:3;right:16px;top:max(10px,env(safe-area-inset-top));min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#fff6ea;color:#0b0806;font:inherit;font-size:16px;cursor:pointer}#jump:hover{background:#ffd9b5}#stage.cut canvas{animation:cut .7s ease-out}@keyframes cut{from{opacity:0}}
+#stage.low .say p{margin-top:8px}
 #bk{position:absolute;z-index:2;left:16px;bottom:14px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,246,234,.45);background:rgba(11,8,6,.86);color:#fff6ea;font:inherit;font-size:16px;cursor:pointer}#bk:hover{background:#fff6ea;color:#0b0806}
 .go.ln{background:rgba(11,8,6,.86);color:#fff6ea;border:1.5px solid #9b8369}
 @media(max-aspect-ratio:6/5){#stage.low #g,#stage.low #h{top:auto;bottom:78px}#stage.low::before{background:linear-gradient(rgba(6,4,3,0) calc(var(--gy,400px) - 130px),rgba(6,4,3,.84) calc(var(--gy,400px) + 6px),#060403 calc(var(--gy,400px) + 150px))}}
 input{font:inherit;color:#fff6ea;background:#1b130d;border:1.5px solid #9b8369;border-radius:10px;padding:0 16px;height:56px;width:100%;min-width:0;margin:0;appearance:none;-webkit-appearance:none}
 ::placeholder{color:#d3c3ae;opacity:1}#g input:not([type=checkbox]){background:rgba(11,8,6,.86)}
 .go{flex:none;font:inherit;height:56px;padding:0 20px;border:0;border-radius:10px;background:#fff6ea;color:#0b0806;cursor:pointer;white-space:nowrap}.go:hover{background:#ffd9b5}
-:is(input,.go,.alt,#bk,footer a):focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}.st h2:focus{outline:0}
+:is(input,.go,.alt,#bk,#jump,footer a):focus-visible{outline:3px solid #ff8a3c;outline-offset:3px}.st h2:focus{outline:0}
 #stage.kb::before{opacity:0}#stage.kb .say{top:14px}#stage.kb .say h2{font-size:34px}#stage.kb :is(.row,.col){margin-top:12px}#stage.kb .col .row{margin:0}#stage.kb :is(.alt,#bk,#snd){display:none}[hidden]{display:none!important}
 .ck{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:44px}
 .ck input{width:28px;height:28px;padding:0;border-radius:6px;cursor:pointer;background:rgba(11,8,6,.86)}#g .ck input:checked{background:#fff6ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M7 14.5l5 5 9.500-11' fill='none' stroke='%230b0806' stroke-width='3.500'/%3E%3C/svg%3E") center/100%}
@@ -56,8 +58,8 @@ footer{padding:22px 24px}footer a{color:#fff6ea;font-size:15px;display:inline-fl
  #num{font-size:clamp(130px,min(25vw,44svh),380px)}#num small{font-size:clamp(30px,4.4vw,64px)}
  #cue{left:max(6vw,calc(50vw - 640px));bottom:34px}#snd{right:34px;bottom:26px}
 }
-@media(min-aspect-ratio:6/5){.st,#h .pick{max-width:480px}.pr b{font-size:64px}#bk{left:auto;right:176px;bottom:26px}footer{padding-inline:max(6vw,calc(50vw - 640px))}}
-@media(min-aspect-ratio:6/5) and (max-height:520px){#g,#h{width:48vw;font-size:16px}#g h2,#h h2{font-size:36px}#g input:not([type=checkbox]),.go{height:44px}:is(.row,.col,.pick){margin-top:10px;gap:8px}.st ul{margin-top:6px}.st li{padding:4px 0}.say .pr{margin:6px 0 8px}.pr b{font-size:40px}#bk{bottom:14px;right:140px}#snd{right:16px;bottom:14px}}
+@media(min-aspect-ratio:6/5){.st,#h .pick{max-width:480px}.pr b{font-size:64px}#bk{left:auto;right:176px;bottom:26px}#jump{right:34px;top:26px}footer{padding-inline:max(6vw,calc(50vw - 640px))}}
+@media(min-aspect-ratio:6/5) and (max-height:520px){#g,#h{width:48vw;font-size:16px}#g h2,#h h2{font-size:36px}#g input:not([type=checkbox]),.go{height:44px}:is(.row,.col,.pick){margin-top:10px;gap:8px}.st ul{margin-top:6px}.st li{padding:4px 0}.say .pr{margin:6px 0 8px}.pr b{font-size:40px}#bk{bottom:14px;right:140px}#snd{right:16px;bottom:14px}#jump{right:16px;top:10px}#stage.low .say p{margin-top:4px}}
 @media(max-aspect-ratio:6/5) and (max-height:690px){#stage.low .say h2{font-size:40px}#stage.low .st ul{margin-top:8px}#stage.low .st li{padding:7px 0;font-size:16px}}
 </style></head><body>
 <main><div id="ride"><div id="stage">
@@ -75,15 +77,16 @@ footer{padding:22px 24px}footer a{color:#fff6ea;font-size:15px;display:inline-fl
 <form class="st" data-s="level" hidden><h2>Where do you play?</h2><div class="pick"><button type="button" class="go" data-v="High school">High school</button><button type="button" class="go" data-v="College">College</button><button type="button" class="go" data-v="Other" data-ink="">Somewhere else</button></div></form>
 <form class="st" data-s="goal" hidden><h2>What do you want to get better at?</h2><div class="row"><input name="goal" aria-label="What you want to get better at" placeholder="My curveball" maxlength="36" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
 <form class="st" data-s="hard" hidden><h2>What’s the hardest part right now?</h2><div class="row"><input name="hard" aria-label="The hardest part right now" placeholder="Staying calm" maxlength="300" autocomplete="off" enterkeyhint="next" required><button class="go">Next</button></div></form>
-<form class="st" data-s="week" hidden><h2>Your week with Amir.</h2><ul><li>30 minutes, just you and him</li><li>30 minutes going over your film</li><li>One hour with all 10 athletes</li></ul><p class="pr"><b>$750</b><span>a month for at least 90 days, if Amir picks you</span></p><button class="go">I’m in</button></form>
+<form class="st" data-s="week" hidden><h2>Your week with Amir.</h2><p>Mostly online. He picks 10 athletes.</p><ul><li>30 minutes, just you and him</li><li>30 minutes going over your film</li><li>One hour with the group</li><li>Reach him directly at set times</li></ul><p class="pr"><b>$750</b><span>a month for at least 90 days. Free to apply.</span></p><button class="go">I’m in</button></form>
 <form class="st" data-s="who" hidden><h2>Are you 18?</h2><p>If you’re not, hand this to your parent.</p><div class="pick"><button type="button" class="go" data-v="Athlete, 18 or older">I’m 18 or older</button><button type="button" class="go" data-v="Parent or guardian">I’m the parent</button></div></form>
 <form class="st" data-s="org" hidden><h2>Put your team on the ball.</h2><div class="row"><input name="org" aria-label="Your school or team" placeholder="School or team" maxlength="18" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required><button class="go">Next</button></div></form>
 <form class="st" data-s="size" hidden><h2>How many athletes, and where?</h2><div class="col"><input name="athletes" type="number" inputmode="numeric" min="1" max="500" aria-label="How many athletes" placeholder="How many athletes" required><div class="row"><input name="city" aria-label="City and state" placeholder="City and state" maxlength="28" required><button class="go">Next</button></div></div></form>
-<form class="st" data-s="plan" hidden><h2>A weekend with Amir.</h2><ul><li>Saturday: pitching and mental toughness</li><li>Sunday: game strategy and bullpens</li><li>Time with your players and coaches</li></ul><p class="pr"><span>The price depends on your team and your dates.</span></p><button class="go">Sounds good</button></form>
+<form class="st" data-s="plan" hidden><h2>A weekend with Amir.</h2><p>Two days, alongside your coaches.</p><ul><li>Saturday: pitching and mental toughness</li><li>Sunday: game strategy and bullpens</li><li>Questions from your players and coaches</li></ul><p class="pr"><span>The price depends on your team, place and dates.</span></p><button class="go">Sounds good</button></form>
 <form class="st" data-s="note" hidden><h2>What does your team need?</h2><div class="col"><input name="dates" aria-label="Dates you want, if you know them" placeholder="Dates, if you know them" maxlength="140"><div class="row"><input name="note" aria-label="What your team needs" placeholder="What your team needs" maxlength="600" required><button class="go">Next</button></div></div></form>
 <form class="st" data-s="reach" hidden><h2>Where can Amir reach you?</h2><div class="col"><input name="full" aria-label="Your full name" placeholder="Your full name" maxlength="100" autocomplete="name" required><input name="email" type="email" aria-label="Your email" placeholder="Your email" maxlength="160" autocomplete="email" required><label class="ck"><input type="checkbox" required><span>Amir’s team may contact me.</span></label><button class="go">Throw it to Amir</button></div></form></div>
 <div class="say" id="h" aria-live="polite"><h2 id="hh"></h2><p>This page is a preview, so nothing was sent.</p><div class="pick two"><button class="go" id="sv" type="button">Save my ball</button><button class="go ln" id="ov" type="button">Start over</button></div></div>
 <button id="bk" type="button" hidden>Back</button>
+<button id="jump" type="button">Get mentored by Amir</button>
 <div id="cue">Scroll slowly</div>
 <button id="snd" type="button" aria-pressed="false">Sound on</button>
 </div></div>
@@ -506,7 +509,7 @@ function draw(){
  const b=ss(.23,.31,p)*(1-ss(.72,.78,p));show($('b'),b,24*(1-ss(.23,.31,p))-24*ss(.72,.78,p));
  const d=ss(.80,.86,p)*(1-ss(0,.14,ko));show($('d'),d,24*(1-ss(.80,.86,p)));stage.style.setProperty('--sh',mix(44,37,ko)+'%');const en=ss(.72,.92,ko)*(th<0?1:1-ss(0,.08,th));stage.style.setProperty('--so',th<0||wide||quiet?1:1-ss(0,.08,th));show($('e'),en,24*(1-en));const hit=th>=0&&(calm||hk>=0);
  const fo=ss(.40,.48,dq)*(1-ss(.02,.18,nq));$('f').style.opacity=1-ss(.02,.18,nq);const see2=ss(.25,.55,nq),gn=ss(.40,.62,nq)*(tw<0?1:1-ss(0,.12,tw));show($('g'),gn,24*(1-ss(.40,.62,nq)));const hn=tw<0?0:ss(POP+.12,POP+.40,tw)*see2;show($('h'),hn,18*(1-hn));$('f').style.visibility=fo>.01?'visible':'hidden';$('f').firstChild.style.opacity=fo;WORDS.forEach((w,i)=>w.style.opacity=ss(0,1,(dq-.48-i*.045)/.07));bits(hit&&!calm&&!quiet?hk:-1,I||[0,0],vw,vh,m);puff(tw>=0&&!calm?tw-POP:-1,gx,gy,gu*2,vw,vh);$('mph').textContent=Math.round(mix(90,96,ss(.82,.93,p)));
- if(!wide&&!CARD&&stage.classList.contains('low'))stage.style.setProperty('--gy',$(tw<0?'g':'h').offsetTop+'px');$('cue').style.opacity=G<.02?1:0;
+ if(!wide&&!CARD&&stage.classList.contains('low'))stage.style.setProperty('--gy',$(tw<0?'g':'h').offsetTop+'px');$('jump').style.visibility=nq>.12?'hidden':'visible';$('bk').style.visibility=nq>.4?'visible':'hidden';$('cue').style.opacity=G<.02?1:0;
  return ph}
 function loop(now){
  const dt=Math.min((now-last)/1000||0,.05);
@@ -535,6 +538,8 @@ $('g').querySelectorAll('.st').forEach(f=>{f.addEventListener('submit',e=>{e.pre
   for(const i of f.querySelectorAll('input:not([type=checkbox])')){i.value=clean(i);if(!i.checkValidity()){i.reportValidity();return}A[i.name]=i.value}
   if(step==='size'){sp=0;scratch()}else write();next()});
  f.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A[f.dataset.s]=b.dataset.v;if(step!=='who'){sp=0;scratch()}next()})});
+// straight to the ball, past the story
+$('jump').onclick=()=>{scrollTo(0,ride.offsetTop+ride.offsetHeight-stage.clientHeight);th=99;G=LAST;dq=1;nq=1;NB=null;stage.classList.add('cut');setTimeout(()=>stage.classList.remove('cut'),800);open(step)};
 $('coach').onclick=()=>{kind='school';A={};sp=0;open('org')};
 $('bk').onclick=()=>{const p=PATH[kind],i=p.indexOf(step);if(i>0)open(p[i-1]);else{kind='athlete';A={};inp.value='';sp=0;open('name')}};
 $('ov').onclick=()=>{kind='athlete';A={};tw=-1;sp=0;pic1=null;$('g').querySelectorAll('input').forEach(i=>{i.value='';i.checked=false});open('name')};
